@@ -99,9 +99,11 @@ export const experience: readonly Internship[] = [
     place: 'Tirupati, Andhra Pradesh (Remote)',
     period: 'Jun 2023 – Jul 2023',
     bullets: [
-      'Developed an online learning platform using HTML, CSS, JavaScript, Django, and SQL-based data management.',
-      'Implemented user authentication and integrated payment gateway functionality for secure transactions.',
-      'Designed data storage and retrieval workflows using SQL databases.',
+      'Contributed to an online learning platform using Python, Django, HTML, CSS, and JavaScript.',
+      'Worked on student registration, login, authentication, course listings, and enrolment workflows.',
+      'Contributed to recorded-lecture access, student feedback, and live-class/chat functionality using Django Channels.',
+      'Worked with SQL data operations; the project supports SQLite and optional MySQL configuration.',
+      'Contributed to optional Razorpay checkout integration; payment testing requires configured test credentials.',
     ],
     doc: {
       label: 'View internship certificate',
@@ -332,7 +334,7 @@ export const skillUsage: ReadonlyArray<{ id: UsageId; label: string; skills: rea
   {
     id: 'snb',
     label: 'SNB internship',
-    skills: ['HTML', 'CSS', 'JavaScript', 'Django', 'SQL'],
+    skills: ['Python', 'HTML', 'CSS', 'JavaScript', 'Django', 'SQL'],
   },
 ]
 
@@ -416,6 +418,15 @@ export const certifications: readonly Certification[] = [
     result: 'Grade A+',
     year: '2024',
     doc: doc('1L91oBJrYgX0YoCWisce7wewlbRfflZKs'),
+  },
+  {
+    title: 'Web Development Internship Certificate',
+    detail: 'Smart Nuts and Bolts (SNB) · Online Learning Platform project',
+    year: '2023',
+    doc: {
+      label: 'View internship certificate',
+      href: 'https://drive.google.com/file/d/1rkq3WFOfYCQDuycbMO9LdyZ4tw9Zr05E/view?usp=drivesdk',
+    },
   },
   {
     title: 'Python 3.4.3',
