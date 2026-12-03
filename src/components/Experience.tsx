@@ -41,11 +41,20 @@ function Entry({ item }: { item: Internship }) {
             </li>
           ))}
         </ul>
-        <a href={item.doc.href} target="_blank" rel="noopener noreferrer" className="ext mt-7">
-          {item.doc.label}
-          <IconExternal className="h-3.5 w-3.5" />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+          <a href={item.doc.href} target="_blank" rel="noopener noreferrer" className="ext">
+            {item.doc.label}
+            <IconExternal className="h-3.5 w-3.5" />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          {item.repo ? (
+            <a href={item.repo.href} target="_blank" rel="noopener noreferrer" className="ext">
+              {item.repo.label}
+              <IconExternal className="h-3.5 w-3.5" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : null}
+        </div>
       </Reveal>
     </li>
   )
