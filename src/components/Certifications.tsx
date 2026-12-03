@@ -6,7 +6,7 @@ import { Section } from './ui/Section'
 
 export function Certifications() {
   return (
-    <Section id="certifications" nav="education" title="Certifications" note="Six, from 2021 to 2026">
+    <Section id="certifications" nav="certifications" title="Certifications" note="Six, from 2021 to 2026">
       <div>
         {certifications.map((c, i) => (
           <motion.div
