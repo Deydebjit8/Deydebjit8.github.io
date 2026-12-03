@@ -1,0 +1,15 @@
+{
+  "name": "Debjit Dey | Computer Science Postgraduate",
+  "short_name": "Debjit Dey",
+  "description": "Portfolio of Debjit Dey, Computer Science postgraduate.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#0a0b0e",
+  "theme_color": "#0a0b0e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

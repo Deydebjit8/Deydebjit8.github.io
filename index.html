@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- No viewport-fit=cover: phones with a notch keep the page inside the safe area in landscape. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Stops iOS from turning year ranges and scores into phone-number or date links. Real tel:/mailto: links still work. -->
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <title>Debjit Dey | Computer Science Postgraduate</title>
+    <meta
+      name="description"
+      content="Debjit Dey is a Computer Science postgraduate (M.Sc., University of Calcutta) with hands-on experience in software development, machine learning, deep learning, biomedical NLP, graph neural networks, knowledge graphs, computer vision and full-stack web development."
+    />
+    <meta name="author" content="Debjit Dey" />
+    <meta name="theme-color" content="#0a0b0e" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Applies the saved theme before first paint, so a returning visitor never sees a flash. Dark is the default. -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme')
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f3ec')
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Debjit Dey" />
+    <meta property="og:title" content="Debjit Dey | Computer Science Postgraduate" />
+    <meta
+      property="og:description"
+      content="Software development, machine learning, biomedical NLP and full-stack web development. Projects, experience, skills and contact details."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portrait of Debjit Dey beside the text: Debjit Dey, Computer Science postgraduate." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Debjit Dey | Computer Science Postgraduate" />
+    <meta
+      name="twitter:description"
+      content="Software development, machine learning, biomedical NLP and full-stack web development."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%/og-image.jpg" />
+
+    <link rel="preload" href="%BASE_URL%fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%BASE_URL%fonts/hanken-grotesk-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="%BASE_URL%portrait-1000.webp"
+      imagesrcset="%BASE_URL%portrait-640.webp 640w, %BASE_URL%portrait-1000.webp 1000w"
+      imagesizes="(min-width: 1024px) 40vw, 66vw"
+      fetchpriority="high"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Debjit Dey",
+        "url": "%VITE_SITE_URL%/",
+        "image": "%VITE_SITE_URL%/og-image.jpg",
+        "email": "mailto:debjitdey631@gmail.com",
+        "description": "Computer Science postgraduate with hands-on experience in software development, machine learning, deep learning, biomedical NLP, graph neural networks, knowledge graphs, computer vision and full-stack web development.",
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University of Calcutta" },
+          { "@type": "CollegeOrUniversity", "name": "Ramakrishna Mission Vivekananda Centenary College" }
+        ],
+        "address": { "@type": "PostalAddress", "addressLocality": "Bhatpara", "addressRegion": "West Bengal" },
+        "knowsAbout": [
+          "Software Development",
+          "Machine Learning",
+          "Deep Learning",
+          "Biomedical NLP",
+          "Graph Neural Networks",
+          "Knowledge Graphs",
+          "Computer Vision",
+          "Full-Stack Web Development"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/debjit-dey-99987b278",
+          "https://github.com/Deydebjit8"
+        ]
+      }
+    </script>
+    <style>
+      html { background: #0a0b0e; }
+      body { margin: 0; background: #0a0b0e; }
+      noscript { display: block; max-width: 40rem; margin: 0 auto; padding: 6rem 1.5rem; color: #ece9e2; font: 1.0625rem/1.6 system-ui, sans-serif; }
+      noscript a { color: #a9c0ff; }
+      #legacy-note { position: relative; z-index: 120; max-width: 40rem; margin: 0 auto; padding: 5.5rem 1.5rem 1rem; color: #ece9e2; font: 1rem/1.6 system-ui, sans-serif; }
+      #legacy-note p { margin: 0 0 0.75rem; }
+      #legacy-note a { color: #a9c0ff; }
+    </style>
+  </head>
+  <body>
+    <div id="legacy-note" role="note" hidden></div>
+    <div id="root"></div>
+    <script>
+      // Plain ES5 on purpose: this has to run in browsers that cannot run the app.
+      // Too old for the page's CSS, or the app script failed to load or parse: show a note with the essential links
+      // instead of a broken page. The links are added only when needed, so they never sit before the skip link.
+      (function () {
+        var note = document.getElementById('legacy-note')
+        function show() {
+          if (!note || !note.hidden) return
+          note.innerHTML =
+            '<p>This browser is too old to show this page properly. Update it for the full layout, or use the links below.</p>' +
+            '<p><a href="%BASE_URL%Debjit_Dey_Resume.pdf">Download resume (PDF)</a> &middot; ' +
+            '<a href="mailto:debjitdey631@gmail.com">debjitdey631@gmail.com</a> &middot; ' +
+            '<a href="https://www.linkedin.com/in/debjit-dey-99987b278">LinkedIn</a> &middot; ' +
+            '<a href="https://github.com/Deydebjit8">GitHub</a></p>'
+          note.hidden = false
+        }
+        var modern = window.CSS && CSS.supports && CSS.supports('color', 'color-mix(in srgb, red 50%, blue)')
+        if (!modern) show()
+        window.addEventListener(
+          'error',
+          function (e) {
+            var t = e.target
+            if ((t && t.tagName === 'SCRIPT') || (e.error && e.error.name === 'SyntaxError')) show()
+          },
+          true
+        )
+      })()
+    </script>
+    <noscript>
+      <h1>Debjit Dey</h1>
+      <p>Computer Science postgraduate</p>
+      <p>
+        Computer Science postgraduate with hands-on experience in Software Development, Machine Learning, Deep Learning,
+        Biomedical NLP, Graph Neural Networks, Knowledge Graphs, Computer Vision, and Full-Stack Web Development.
+        Seeking Software Developer, Software Engineer, AI/ML Engineer, Cloud, Data Science, or Technology
+        Consulting/Analyst roles.
+      </p>
+      <p>
+        <a href="%BASE_URL%Debjit_Dey_Resume.pdf">Download resume (PDF)</a><br />
+        <a href="mailto:debjitdey631@gmail.com">debjitdey631@gmail.com</a><br />
+        <a href="https://www.linkedin.com/in/debjit-dey-99987b278">LinkedIn</a><br />
+        <a href="https://github.com/Deydebjit8">GitHub</a>
+      </p>
+      <p>This portfolio uses JavaScript for its interactive 3D layout. The resume above has everything in plain form.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

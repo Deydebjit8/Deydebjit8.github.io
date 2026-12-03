@@ -1,0 +1,656 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ fonts */
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-opsz.woff2") format("woff2");
+  font-weight: 200 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Latin subset, weights 400-600: only used for dates, scores and small captions. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-sub.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-adjusted system fallbacks keep layout steady while the web fonts swap in. */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia");
+  size-adjust: 97%;
+  ascent-override: 93%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Hanken Fallback";
+  src: local("Arial");
+  size-adjust: 101%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* ----------------------------------------------------------------- tokens */
+@theme {
+  --font-display: "Newsreader", "Newsreader Fallback", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Hanken Grotesk", "Hanken Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* One dark studio. Ink for the room, warm paper for the type, the suit's blue only as light, the tie's red as a mark. */
+  --color-ink: #0a0b0e;
+  --color-ink-2: #101217;
+  --color-ink-3: #171a21;
+  --color-fg: #ece9e2;
+  --color-fg-2: #c0beb8;
+  --color-fg-3: #a1a2a7;
+  --color-lamp: #a9c0ff;
+  --color-tie: #d2475c;
+  --color-line: rgb(var(--fg-rgb) / 0.11);
+  --color-line-2: rgb(var(--fg-rgb) / 0.22);
+
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Raw colour channels for the few places that need an alpha. Redefined for the light theme below. */
+:root {
+  --fg-rgb: 236 233 226;
+  --ink-rgb: 10 11 14;
+  --solid-hover: #fff;
+  --plate-fill: rgb(16 18 23 / 0.92);
+  --plate-on-fill: var(--plate-on-fill);
+  --live: #6fcf97;
+}
+
+/* Light theme: warm paper, ink-black type, a deeper blue and red so both still read as accents. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f6f3ec;
+  --color-ink-2: #efebe2;
+  --color-ink-3: #e6e1d6;
+  --color-fg: #14161b;
+  --color-fg-2: #3a3d45;
+  --color-fg-3: #5a5d66;
+  --color-lamp: #2f55c9;
+  --color-tie: #b8324a;
+  --fg-rgb: 20 22 27;
+  --ink-rgb: 246 243 236;
+  --solid-hover: #000;
+  --plate-fill: rgb(239 235 226 / 0.94);
+  --plate-on-fill: rgb(214 224 250 / 0.96);
+  --live: #1f9a5a;
+}
+
+/* ------------------------------------------------------------------- base */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* "hidden" first for the few browsers that predate "clip"; the later declaration wins everywhere else. */
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ::selection {
+    background: var(--color-tie);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lamp);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+}
+
+/* ------------------------------------------------------------- components */
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 76rem);
+    margin-inline: auto;
+  }
+  @media (min-width: 96rem) {
+    .wrap {
+      width: min(100% - 6rem, 84rem);
+    }
+  }
+  .section {
+    position: relative;
+    padding-block: clamp(4.5rem, 10vw, 8.5rem);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Section marker: a hairline across the wrap with a short red tick at its left end, like a ruler. */
+  .rule {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: var(--color-line);
+  }
+  .rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 1.75rem;
+    height: 3px;
+    background: var(--color-tie);
+  }
+
+  /* --- buttons --- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    height: 3.05rem;
+    padding-inline: 1.35rem;
+    border-radius: 0.7rem;
+    font-size: 0.975rem;
+    font-weight: 560;
+    letter-spacing: 0.002em;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .btn-sm {
+    height: 2.3rem;
+    padding-inline: 0.95rem;
+    font-size: 0.875rem;
+    gap: 0.45rem;
+    border-radius: 0.6rem;
+  }
+  .btn-solid {
+    color: var(--color-ink);
+    background: var(--color-fg);
+  }
+  .btn-line {
+    color: var(--color-fg);
+    background: transparent;
+    border: 1px solid var(--color-line-2);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  /* Hover styles only where a pointer can really hover, so a tap on a phone does not leave them stuck on. */
+  @media (hover: hover) {
+    .btn-solid:hover {
+      background: var(--solid-hover);
+    }
+    .btn-line:hover {
+      border-color: var(--color-fg-2);
+      background: rgb(var(--fg-rgb) / 0.05);
+    }
+  }
+
+  /* --- links --- */
+  .link {
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--fg-rgb) / 0.35);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .ext {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 520;
+    color: var(--color-fg);
+    border-bottom: 1px solid var(--color-line-2);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease;
+  }
+  @media (hover: hover) {
+    .link:hover {
+      text-decoration-color: var(--color-tie);
+    }
+    .ext:hover {
+      border-color: var(--color-tie);
+    }
+  }
+
+  /* --- toggles (skills legend, project details) --- */
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.3rem;
+    padding-inline: 0.95rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-line-2);
+    font-size: 0.875rem;
+    font-weight: 540;
+    color: var(--color-fg-2);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .toggle[aria-pressed="true"],
+  .toggle[aria-expanded="true"] {
+    color: var(--color-ink);
+    background: var(--color-fg);
+    border-color: var(--color-fg);
+  }
+  @media (hover: hover) {
+    .toggle:hover {
+      color: var(--color-fg);
+      border-color: var(--color-fg-2);
+    }
+    .toggle[aria-pressed="true"]:hover,
+    .toggle[aria-expanded="true"]:hover {
+      color: var(--color-ink);
+      background: #fff;
+    }
+  }
+
+  /* --- list rows --- */
+  .row {
+    border-top: 1px solid var(--color-line);
+  }
+  .row:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .arrow-nudge {
+    transition: transform 0.35s var(--ease-expo);
+  }
+  @media (hover: hover) {
+    .row-link:hover {
+      background: rgb(var(--fg-rgb) / 0.035);
+    }
+    .row-link:hover .arrow-nudge {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  /* Touch: keep the look, but give small buttons and links a 44px-tall hit area (invisible, nothing shifts). */
+  @media (any-pointer: coarse) {
+    .btn-sm,
+    .toggle,
+    .ext {
+      position: relative;
+    }
+    .btn-sm::after,
+    .toggle::after {
+      content: "";
+      position: absolute;
+      inset: -0.25rem 0;
+    }
+    .ext::after {
+      content: "";
+      position: absolute;
+      inset: -0.65rem -0.3rem;
+    }
+  }
+
+  /* --- hero --- */
+  .portrait {
+    -webkit-user-drag: none;
+    user-select: none;
+    /* The chest dissolves into the page, so there is no hard edge where the photo ends. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 99%);
+    mask-image: linear-gradient(to bottom, #000 66%, transparent 99%);
+  }
+
+  /* --- backdrop --- */
+  /* Sized to the large viewport so phone toolbars sliding in and out never resize the 3D canvas. */
+  .backdrop-fixed {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 100vh;
+    height: 100lvh;
+  }
+  /* The same lamp, drawn with plain CSS: this is all that shows when WebGL is off or still loading. */
+  .backdrop-ambient {
+    background:
+      linear-gradient(121deg, transparent 12%, rgb(169 192 255 / 0.05) 30%, rgb(169 192 255 / 0.075) 44%, transparent 62%),
+      radial-gradient(55% 50% at 12% -8%, rgb(169 192 255 / 0.13), transparent 70%),
+      var(--color-ink);
+  }
+  .scene-vignette {
+    background: radial-gradient(130% 105% at 50% 42%, transparent 50%, rgb(var(--ink-rgb) / 0.7) 100%);
+  }
+  .scene-fade {
+    animation: scene-in 2.4s ease both;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -5rem;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    border-radius: 0.6rem;
+    background: var(--color-fg);
+    color: var(--color-ink);
+    font-weight: 600;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* --- project diagrams --- */
+  .plate {
+    fill: var(--plate-fill);
+    stroke: rgb(var(--fg-rgb) / 0.28);
+    transition:
+      transform 0.7s var(--ease-expo),
+      fill 0.5s ease,
+      stroke 0.5s ease;
+  }
+  .plate-on {
+    transform: translateY(-16px);
+    fill: var(--plate-on-fill);
+    stroke: var(--color-lamp);
+  }
+  .plate-grid {
+    fill: none;
+    stroke: rgb(var(--fg-rgb) / 0.07);
+  }
+  .plate-dot {
+    fill: var(--color-fg-3);
+    stroke: none;
+    transition: fill 0.5s ease;
+  }
+  .plate-on .plate-dot {
+    fill: var(--color-lamp);
+  }
+  .node {
+    fill: var(--color-ink-3);
+    stroke: rgb(var(--fg-rgb) / 0.4);
+    stroke-width: 1;
+  }
+  .node-pulse {
+    animation: node-pulse 5.6s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.7s);
+  }
+}
+
+/* -------------------------------------------------------------- keyframes */
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes node-pulse {
+  0%,
+  22%,
+  100% {
+    fill: var(--color-ink-3);
+    stroke: rgb(var(--fg-rgb) / 0.4);
+  }
+  8% {
+    fill: var(--color-lamp);
+    stroke: var(--color-lamp);
+  }
+}
+
+/* Film grain: desktop only, static, very quiet. */
+@media (min-width: 768px) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .node-pulse {
+    animation: none !important;
+  }
+}
+
+/*
+ * Landscape phones and short, wide windows (below the desktop breakpoint): the stacked hero would show only a face
+ * on the first screen, so the portrait moves beside the text and the type is sized from the window height.
+ * Unlayered on purpose, so it wins over the stacked-layout utilities in the markup.
+ */
+@media (orientation: landscape) and (min-width: 30rem) and (max-width: 63.99rem) and (max-height: 36rem) {
+  .hero-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1.5rem;
+    padding-top: 4.5rem;
+    padding-bottom: 1rem;
+  }
+  .hero-text {
+    order: 1;
+    margin-top: 0;
+    max-width: none;
+  }
+  .hero-portrait {
+    order: 2;
+    width: auto;
+    height: min(80svh, 26rem);
+    margin: 0;
+  }
+  .hero-h1 {
+    font-size: min(22svh, 6rem);
+  }
+  .hero-title {
+    margin-top: 0.5rem;
+    font-size: 1.2rem;
+  }
+  .hero-intro {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .hero-cta {
+    margin-top: 1.25rem;
+  }
+  .hero-meta {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Windows high-contrast and other forced-colour modes: drop the decorative light, keep real borders and text. */
+@media (forced-colors: active) {
+  .backdrop-fixed,
+  .portrait-light {
+    display: none;
+  }
+  .btn,
+  .toggle {
+    border: 1px solid CanvasText;
+  }
+  .ext {
+    border-bottom-color: LinkText;
+  }
+  .rule,
+  .rule::before {
+    background: CanvasText;
+  }
+}
+
+/* ---------------------------------------------- additions: ticker, badge */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  animation: marquee 55s linear infinite;
+}
+@media (hover: hover) {
+  .marquee:hover .marquee-group {
+    animation-play-state: paused;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-group {
+    animation: none;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--live);
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+@keyframes pulse-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after {
+    animation: none;
+  }
+}
+
+/* Light theme details */
+:root[data-theme="light"] .backdrop-ambient {
+  background:
+    linear-gradient(121deg, transparent 12%, rgb(47 85 201 / 0.04) 30%, rgb(47 85 201 / 0.06) 44%, transparent 62%),
+    radial-gradient(55% 50% at 12% -8%, rgb(47 85 201 / 0.1), transparent 70%),
+    var(--color-ink);
+}
+:root[data-theme="light"] body::after {
+  display: none;
+}
+:root[data-theme="light"] ::selection {
+  color: #fff;
+}
+
+/* ------------------------------------------- additions: typed line, form */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--color-tie);
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.field {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--color-line-2);
+  background: rgb(var(--fg-rgb) / 0.03);
+  color: var(--color-fg);
+  font: inherit;
+  font-size: 1rem;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-lamp);
+  background: rgb(var(--fg-rgb) / 0.05);
+}
