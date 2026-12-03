@@ -138,6 +138,16 @@ export function Contact() {
                   Open in Gmail
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
+                <a
+                  href={`https://wa.me/${profile.phone.label.replace(/\\D/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ext relative"
+                >
+                  <IconArrowRight className="h-4 w-4" />
+                  WhatsApp
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
                 <a href={RESUME_URL} download={RESUME_FILENAME} className="ext relative">
                   <IconArrowRight className="h-4 w-4" />
                   Download resume
