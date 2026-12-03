@@ -47,15 +47,15 @@
   --font-sans: "Hanken Grotesk", "Hanken Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* One dark studio. Ink for the room, warm paper for the type, the suit's blue only as light, the tie's red as a mark. */
-  --color-ink: #0a0b0e;
-  --color-ink-2: #101217;
-  --color-ink-3: #171a21;
-  --color-fg: #ece9e2;
-  --color-fg-2: #c0beb8;
-  --color-fg-3: #a1a2a7;
-  --color-lamp: #a9c0ff;
-  --color-tie: #d2475c;
+  /* Royal-blue identity: midnight navy surfaces, ice-white type and electric-blue interaction accents. */
+  --color-ink: #081226;
+  --color-ink-2: #0D1930;
+  --color-ink-3: #172541;
+  --color-fg: #EAF2FF;
+  --color-fg-2: #C7D7F2;
+  --color-fg-3: #91A8CC;
+  --color-lamp: #3B82F6;
+  --color-tie: #1D4ED8;
   --color-line: rgb(var(--fg-rgb) / 0.11);
   --color-line-2: rgb(var(--fg-rgb) / 0.22);
 
@@ -64,30 +64,30 @@
 
 /* Raw colour channels for the few places that need an alpha. Redefined for the light theme below. */
 :root {
-  --fg-rgb: 236 233 226;
-  --ink-rgb: 10 11 14;
+  --fg-rgb: 234 242 255;
+  --ink-rgb: 8 18 38;
   --solid-hover: #fff;
-  --plate-fill: rgb(16 18 23 / 0.92);
+  --plate-fill: rgb(13 25 48 / 0.94);
   --plate-on-fill: var(--plate-on-fill);
   --live: #6fcf97;
 }
 
-/* Light theme: warm paper, ink-black type, a deeper blue and red so both still read as accents. */
+/* Light theme: cool white surfaces, deep-navy type and royal-blue accents. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-ink: #f6f3ec;
-  --color-ink-2: #efebe2;
-  --color-ink-3: #e6e1d6;
-  --color-fg: #14161b;
-  --color-fg-2: #3a3d45;
-  --color-fg-3: #5a5d66;
-  --color-lamp: #2f55c9;
-  --color-tie: #b8324a;
-  --fg-rgb: 20 22 27;
-  --ink-rgb: 246 243 236;
+  --color-ink: #F4F7FF;
+  --color-ink-2: #EAF0FC;
+  --color-ink-3: #DCE7FA;
+  --color-fg: #101B33;
+  --color-fg-2: #263B60;
+  --color-fg-3: #536A91;
+  --color-lamp: #1D4ED8;
+  --color-tie: #1D4ED8;
+  --fg-rgb: 16 27 51;
+  --ink-rgb: 244 247 255;
   --solid-hover: #000;
-  --plate-fill: rgb(239 235 226 / 0.94);
-  --plate-on-fill: rgb(214 224 250 / 0.96);
+  --plate-fill: rgb(234 240 252 / 0.96);
+  --plate-on-fill: rgb(211 226 255 / 0.98);
   --live: #1f9a5a;
 }
 
@@ -167,7 +167,7 @@
     font-variant-numeric: tabular-nums lining-nums;
   }
 
-  /* Section marker: a hairline across the wrap with a short red tick at its left end, like a ruler. */
+  /* Section marker: a hairline across the wrap with a short royal-blue tick at its left end. */
   .rule {
     position: absolute;
     inset: 0 0 auto 0;
@@ -355,8 +355,8 @@
   /* The same lamp, drawn with plain CSS: this is all that shows when WebGL is off or still loading. */
   .backdrop-ambient {
     background:
-      linear-gradient(121deg, transparent 12%, rgb(169 192 255 / 0.05) 30%, rgb(169 192 255 / 0.075) 44%, transparent 62%),
-      radial-gradient(55% 50% at 12% -8%, rgb(169 192 255 / 0.13), transparent 70%),
+      linear-gradient(121deg, transparent 12%, rgb(59 130 246 / 0.05) 30%, rgb(59 130 246 / 0.075) 44%, transparent 62%),
+      radial-gradient(55% 50% at 12% -8%, rgb(59 130 246 / 0.13), transparent 70%),
       var(--color-ink);
   }
   .scene-vignette {
@@ -609,8 +609,8 @@
 /* Light theme details */
 :root[data-theme="light"] .backdrop-ambient {
   background:
-    linear-gradient(121deg, transparent 12%, rgb(47 85 201 / 0.04) 30%, rgb(47 85 201 / 0.06) 44%, transparent 62%),
-    radial-gradient(55% 50% at 12% -8%, rgb(47 85 201 / 0.1), transparent 70%),
+    linear-gradient(121deg, transparent 12%, rgb(29 78 216 / 0.04) 30%, rgb(29 78 216 / 0.06) 44%, transparent 62%),
+    radial-gradient(55% 50% at 12% -8%, rgb(29 78 216 / 0.1), transparent 70%),
     var(--color-ink);
 }
 :root[data-theme="light"] body::after {
