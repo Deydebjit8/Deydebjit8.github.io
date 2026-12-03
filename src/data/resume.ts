@@ -88,6 +88,7 @@ export interface Internship {
   period: string
   bullets: readonly string[]
   doc: ExternalLink
+  repo?: ExternalLink
 }
 
 export const experience: readonly Internship[] = [
@@ -103,8 +104,12 @@ export const experience: readonly Internship[] = [
       'Designed data storage and retrieval workflows using SQL databases.',
     ],
     doc: {
-      label: 'View document',
+      label: 'View internship certificate',
       href: 'https://drive.google.com/file/d/1rkq3WFOfYCQDuycbMO9LdyZ4tw9Zr05E/view?usp=drivesdk',
+    },
+    repo: {
+      label: 'View project on GitHub',
+      href: 'https://github.com/Deydebjit8/Internship-Platform',
     },
   },
   {
