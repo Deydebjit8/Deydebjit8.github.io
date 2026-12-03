@@ -12,12 +12,12 @@ export interface ExternalLink {
 export const profile = {
   name: 'Debjit Dey',
   title: 'Computer Science postgraduate',
-  /** Condensed from the resume summary. */
+  /** Short introduction, aligned with the final resume. */
   intro:
-    'Hands-on with software development, machine learning, biomedical NLP and full-stack web development. I build data-driven applications, machine learning models and secure software with measurable outcomes.',
-  /** First sentence of the resume summary. */
+    'I completed an M.Sc. in Computer Science at the University of Calcutta in 2026. My project work includes clinical NLP, graph learning and web applications built with Python.',
+  /** Professional summary, aligned with the final resume. */
   statement:
-    'Computer Science postgraduate with hands-on experience in software development, machine learning, deep learning, biomedical NLP, graph neural networks, knowledge graphs, computer vision and full-stack web development.',
+    'Computer Science postgraduate with academic project and internship experience in software development, machine learning, deep learning, biomedical NLP, knowledge graphs, graph neural networks and full-stack web development.',
   location: 'Bhatpara, West Bengal',
   email: 'debjitdey631@gmail.com',
   phone: { label: '+91 9007276902', href: 'tel:+919007276902' },
@@ -69,7 +69,7 @@ export const targetRoles = [
 ] as const
 
 export const builds =
-  'Data-driven applications, machine learning models, and secure software solutions with measurable outcomes.'
+  'Python applications, machine learning projects, and web tools developed through coursework, research and internship work.'
 
 export const spokenLanguages = [
   { name: 'Bengali', level: 'Native' },
@@ -99,11 +99,11 @@ export const experience: readonly Internship[] = [
     place: 'Tirupati, Andhra Pradesh (Remote)',
     period: 'Jun 2023 – Jul 2023',
     bullets: [
-      'Contributed to an online learning platform using Python, Django, HTML, CSS, and JavaScript.',
-      'Worked on student registration, login, authentication, course listings, and enrolment workflows.',
-      'Contributed to recorded-lecture access, student feedback, and live-class/chat functionality using Django Channels.',
-      'Worked with SQL data operations; the project supports SQLite and optional MySQL configuration.',
-      'Contributed to optional Razorpay checkout integration; payment testing requires configured test credentials.',
+      'Developed web features for an online learning platform using Python, Django, HTML, CSS, and JavaScript.',
+      'Worked on student registration, login, authentication, course listings, and enrolment.',
+      'Helped implement recorded-lecture access, student feedback, and live-class/chat features with Django Channels.',
+      'Used SQL operations for student, course, and enrolment data; the project supports SQLite and optional MySQL.',
+      'Worked on the optional Razorpay checkout flow, which requires test credentials for payment testing.',
     ],
     doc: {
       label: 'View internship certificate',
