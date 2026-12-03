@@ -139,7 +139,7 @@ export function Contact() {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <a
-                  href={`https://wa.me/${profile.phone.label.replace(/\\D/g, '')}`}
+                  href={`https://wa.me/${profile.phone.label.replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ext relative"
