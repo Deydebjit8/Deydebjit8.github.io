@@ -2,7 +2,7 @@
 
 A dark, editorial portfolio with a single moving light behind it, built from my CV. Live at <https://deydebjit8.github.io/>.
 
-Every fact on the site comes from `Debjit_Dey_Resume.pdf` and the READMEs of my own GitHub projects. Nothing is added to them. The five CHARTA layer names follow the pipeline described in that project's README.
+Site content is maintained in `src/data/resume.ts` and grounded in `Debjit_Dey_Resume.pdf` and the linked public GitHub repositories, including the internship project. Project limitations and evaluation caveats are kept visible; no unverified metrics or functionality are added. The five CHARTA layer names follow the pipeline described in that project's README.
 
 ## Stack
 
@@ -56,26 +56,14 @@ Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy
 
 A repository named `<username>.github.io` is served from the root of that domain. For any other repository name the workflow sets the base path and canonical URL automatically.
 
-## Added in the friends'-portfolios pass
+## Design decisions
 
-Ideas borrowed (in spirit, no code copied) from classmates' portfolios, all built only from facts already on the CV:
+- A clear hero with a concise professional focus, an availability indicator and a restrained technology ticker.
+- Project and experience content is kept data-driven; the About statistics are derived from the resume data rather than manually inflated counters.
+- A scroll-progress indicator and numbered project entries provide orientation without adding extra navigation.
+- A dark-first palette with an optional light theme; the WebGL lamp remains decorative and falls back to CSS when unsupported or when reduced motion/data-saving settings apply.
+- A typed hero line cycles through documented areas of work, while the Skills section supports group filters and project/internship usage highlighting.
+- The contact message form opens the visitor's email application; this static site does not store or transmit form submissions.
+- Social/contact links and a compact footer complete the page.
 
-- "Open to work" badge with a pulsing dot in the hero
-- A slow technology ticker under the hero (pauses on hover, static for reduced-motion users)
-- A stat row in About (projects, internships, certifications, languages), counted from the data file
-- A scroll-progress hairline across the top of the page
-- "01 / 02" numbering on the project entries
-- An "Open in Gmail" link beside "Email me" in Contact
-
-- A light/dark theme toggle in the nav (sun/moon button). Dark stays the default; the choice is remembered. The light theme is warm paper with a deeper blue and red, and keeps the CSS backdrop instead of the WebGL lamp.
-
-Not added on purpose: a Publications section (no articles to list yet).
-
-## Second pass: ideas from Bipasha's, Subhra's and Souvik's portfolios
-
-- Typed line in the hero that cycles the CV's "hands-on with" areas (still text for reduced-motion users)
-- "Show" filter chips in Skills to view one group at a time
-- A "Send a message" form in Contact. It opens the visitor's email app with the message written (static site, nothing is stored)
-- GitHub / LinkedIn / email icons and a "Thanks for visiting" line in the footer
-
-Left out on purpose: skill percentage bars and "years of coding" counters (the CV gives no such numbers), and a "Hire me" nav button (the nav is already full).
+Intentionally excluded: skill-percentage bars, years-of-experience counters, fabricated project metrics, and a Publications section until there is genuine material to list.
