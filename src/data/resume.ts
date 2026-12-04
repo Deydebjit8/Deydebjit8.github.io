@@ -420,15 +420,6 @@ export const certifications: readonly Certification[] = [
     doc: doc('1L91oBJrYgX0YoCWisce7wewlbRfflZKs'),
   },
   {
-    title: 'Web Development Internship Certificate',
-    detail: 'Smart Nuts and Bolts (SNB) · Online Learning Platform project',
-    year: '2023',
-    doc: {
-      label: 'View internship certificate',
-      href: 'https://drive.google.com/file/d/1rkq3WFOfYCQDuycbMO9LdyZ4tw9Zr05E/view?usp=drivesdk',
-    },
-  },
-  {
     title: 'Python 3.4.3',
     detail: 'Spoken Tutorial Project, IIT Bombay',
     result: 'Score: 80%',
