@@ -15,7 +15,7 @@ Site content is maintained in `src/data/resume.ts` and follows the CV (`public/D
 
 - Hero with the name set large, a portrait that follows the pointer slightly, and the lamp behind it. The lamp moves to a new place for each section as you scroll.
 - About, Experience timeline, Projects, Skills, Education, Certifications, Contact
-- Dark by default, with a light theme from the toggle in the navigation (the choice is kept in the browser). The 3D lamp is dark-theme only; the light theme uses a CSS backdrop.
+- Dark navy by default, with a sky-blue light theme from the toggle in the navigation (the choice is kept in the browser). The 3D lamp is dark-theme only; the light theme uses a CSS backdrop.
 - Projects: CHARTA as an exploded view of its five layers (the layers light in turn; hover, focus or tap one in the list to hold it) with the reported metrics and their evaluation setups; the B.Sc. project as a small schematic of its 8-node data flow, with its documented limits next to it
 - Skills grouped as on the CV, with a toggle that underlines the skills used in CHARTA, the B.Sc. project or the SNB internship. Only skills named in those CV bullets are underlined.
 - Floating navigation with a mobile menu, a skip link, keyboard focus styles and an active-section indicator

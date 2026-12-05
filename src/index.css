@@ -72,23 +72,23 @@
   --live: #6fcf97;
 }
 
-/* Light theme: cool white surfaces, deep-navy type and royal-blue accents. */
+/* Light theme: sky-blue surfaces, deep-navy type and deep-cerulean accents. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-ink: #F4F7FF;
-  --color-ink-2: #EAF0FC;
-  --color-ink-3: #DCE7FA;
-  --color-fg: #101B33;
-  --color-fg-2: #263B60;
-  --color-fg-3: #4A6088;
-  --color-lamp: #1D4ED8;
-  --color-tie: #1D4ED8;
-  --fg-rgb: 16 27 51;
-  --ink-rgb: 244 247 255;
+  --color-ink: #D6ECFB;
+  --color-ink-2: #C8E4F8;
+  --color-ink-3: #B6DAF3;
+  --color-fg: #0B1F3F;
+  --color-fg-2: #1B3A63;
+  --color-fg-3: #2E5379;
+  --color-lamp: #075985;
+  --color-tie: #075985;
+  --fg-rgb: 11 31 63;
+  --ink-rgb: 214 236 251;
   --solid-hover: #000;
-  --plate-fill: rgb(234 240 252 / 0.96);
-  --plate-on-fill: rgb(211 226 255 / 0.98);
-  --live: #1f9a5a;
+  --plate-fill: rgb(200 228 248 / 0.96);
+  --plate-on-fill: rgb(160 206 238 / 0.98);
+  --live: #15803D;
 }
 
 /* ------------------------------------------------------------------- base */
@@ -609,8 +609,8 @@
 /* Light theme details */
 :root[data-theme="light"] .backdrop-ambient {
   background:
-    linear-gradient(121deg, transparent 12%, rgb(29 78 216 / 0.04) 30%, rgb(29 78 216 / 0.06) 44%, transparent 62%),
-    radial-gradient(55% 50% at 12% -8%, rgb(29 78 216 / 0.1), transparent 70%),
+    linear-gradient(121deg, transparent 12%, rgb(255 255 255 / 0.22) 30%, rgb(255 255 255 / 0.34) 44%, transparent 62%),
+    radial-gradient(55% 50% at 12% -8%, rgb(255 255 255 / 0.6), transparent 70%),
     var(--color-ink);
 }
 :root[data-theme="light"] body::after {

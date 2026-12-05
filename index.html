@@ -19,7 +19,7 @@
       try {
         var t = localStorage.getItem('theme')
         document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'
-        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F4F7FF')
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#D6ECFB')
       } catch (e) {
         document.documentElement.dataset.theme = 'dark'
       }
@@ -96,14 +96,14 @@
       html { background: #081226; }
       body { margin: 0; background: #081226; }
       /* Unlayered rules beat the app's layered ones, so the light theme needs its own colours here too. */
-      html[data-theme="light"], html[data-theme="light"] body { background: #F4F7FF; }
+      html[data-theme="light"], html[data-theme="light"] body { background: #D6ECFB; }
       noscript { display: block; max-width: 40rem; margin: 0 auto; padding: 6rem 1.5rem; color: #EAF2FF; font: 1.0625rem/1.6 system-ui, sans-serif; }
       noscript a { color: #60A5FA; }
       #legacy-note { position: relative; z-index: 120; max-width: 40rem; margin: 0 auto; padding: 5.5rem 1.5rem 1rem; color: #ece9e2; font: 1rem/1.6 system-ui, sans-serif; }
       #legacy-note p { margin: 0 0 0.75rem; }
       #legacy-note a { color: #a9c0ff; }
-      html[data-theme="light"] #legacy-note { color: #101B33; }
-      html[data-theme="light"] #legacy-note a { color: #1D4ED8; }
+      html[data-theme="light"] #legacy-note { color: #0B1F3F; }
+      html[data-theme="light"] #legacy-note a { color: #075985; }
     </style>
   </head>
   <body>
