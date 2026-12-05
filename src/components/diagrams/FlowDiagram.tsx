@@ -9,7 +9,7 @@ const points = Array.from({ length: NODES }, (_, i) => ({
   y: 60 + Math.sin(i * 0.95 + 0.4) * 24,
 }))
 
-/** Eight nodes in a feed-forward chain, lit one after another. A schematic of the resume's "8-node feed-forward data-flow". */
+/** Eight nodes in a fixed chain, lit one after another. A schematic of the resume's "8-node fixed data flow". */
 export function FlowDiagram() {
   return (
     <figure>
@@ -25,7 +25,7 @@ export function FlowDiagram() {
           <circle key={i} className="node node-pulse" cx={p.x} cy={p.y} r="6.5" style={{ '--i': i } as CSSProperties} />
         ))}
       </svg>
-      <figcaption className="mono mt-3 text-fg-3">8-node feed-forward data-flow, schematic</figcaption>
+      <figcaption className="mono mt-3 text-fg-3">8-node fixed data flow, schematic</figcaption>
     </figure>
   )
 }

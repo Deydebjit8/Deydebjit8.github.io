@@ -55,7 +55,7 @@ export function Hero() {
       <div className="hero-wrap wrap flex min-h-[100svh] flex-col pt-20 pb-12 lg:static lg:justify-end lg:pt-28 lg:pb-16">
         {/* Phones and tablets: the portrait stands above the name. Desktop: it stands at the right edge. */}
         <motion.div
-          className="hero-portrait order-1 mx-auto aspect-[1000/1278] w-[min(66vw,24rem)] lg:absolute lg:right-[max(0rem,calc((100%-76rem)/2-2rem))] lg:bottom-0 lg:order-2 lg:mx-0 lg:h-[min(94svh,62rem)] lg:w-auto"
+          className="hero-portrait order-1 mx-auto aspect-[1000/1278] w-[min(58vw,22rem)] lg:absolute lg:right-[max(0rem,calc((100%-76rem)/2-2rem))] lg:bottom-0 lg:order-2 lg:mx-0 lg:h-[min(94svh,62rem)] lg:w-auto"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.5, delay: 0.2, ease: EASE }}
@@ -64,7 +64,7 @@ export function Hero() {
             <img
               src={asset('portrait-1000.webp')}
               srcSet={`${asset('portrait-640.webp')} 640w, ${asset('portrait-1000.webp')} 1000w`}
-              sizes="(min-width: 1024px) 40vw, 66vw"
+              sizes="(min-width: 1024px) 40vw, 58vw"
               width={1000}
               height={1278}
               alt="Portrait of Debjit Dey in a blue suit, white shirt and crimson tie"
@@ -84,7 +84,7 @@ export function Hero() {
         >
           <motion.p
             variants={rise}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-ink/60 px-3.5 py-1.5 text-[0.88rem] text-fg-2 backdrop-blur-sm"
+            className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-line bg-ink/60 px-3.5 py-1.5 text-[0.88rem] text-fg-2 backdrop-blur-sm"
           >
             <span className="pulse-dot" aria-hidden="true" />
             Open to work
@@ -108,7 +108,7 @@ export function Hero() {
 
           <motion.p
             variants={rise}
-            className="hero-title mt-6 font-display text-[1.7rem] leading-snug tracking-[-0.01em] md:text-[2.05rem]"
+            className="hero-title mt-5 font-display text-[clamp(1.4rem,6.4vw,1.7rem)] leading-snug tracking-[-0.01em] md:text-[2.05rem]"
           >
             {profile.title}
           </motion.p>
@@ -121,7 +121,7 @@ export function Hero() {
             {profile.intro}
           </motion.p>
 
-          <motion.div variants={rise} className="hero-cta mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <motion.div variants={rise} className="hero-cta mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
             <Magnetic strength={0.22}>
               <a href="#projects" className="btn btn-solid">
                 View my work
@@ -139,7 +139,7 @@ export function Hero() {
               {profile.location}
               <LocalTime />
             </li>
-            <li>Open to software, AI/ML, cloud, data science and technology consulting roles</li>
+            <li>Seeking entry-level software, AI/ML, data science, cloud and technology analyst roles</li>
           </motion.ul>
         </motion.div>
       </div>

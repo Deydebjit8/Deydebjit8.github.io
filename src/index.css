@@ -68,7 +68,7 @@
   --ink-rgb: 8 18 38;
   --solid-hover: #fff;
   --plate-fill: rgb(13 25 48 / 0.94);
-  --plate-on-fill: var(--plate-on-fill);
+  --plate-on-fill: rgb(30 58 110 / 0.96);
   --live: #6fcf97;
 }
 
@@ -80,7 +80,7 @@
   --color-ink-3: #DCE7FA;
   --color-fg: #101B33;
   --color-fg-2: #263B60;
-  --color-fg-3: #536A91;
+  --color-fg-3: #4A6088;
   --color-lamp: #1D4ED8;
   --color-tie: #1D4ED8;
   --fg-rgb: 16 27 51;
@@ -653,4 +653,8 @@
   outline: none;
   border-color: var(--color-lamp);
   background: rgb(var(--fg-rgb) / 0.05);
+}
+.field:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 2px;
 }

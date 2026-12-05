@@ -18,11 +18,11 @@ import { Section } from './ui/Section'
 
 const list = (items: readonly string[]) => items.join(', ')
 
-const roles = `${targetRoles.slice(0, -1).join(', ')} or ${targetRoles[targetRoles.length - 1]} roles`
+const roles = `Entry-level ${targetRoles.slice(0, -1).join(', ')} or ${targetRoles[targetRoles.length - 1]} roles`
 
 const rows: ReadonlyArray<{ term: string; lines: readonly string[] }> = [
   { term: 'Studied', lines: education.slice(0, 2).map((e) => `${e.degree}, ${e.institution} (${e.period})`) },
-  { term: 'Hands-on with', lines: [list(focusAreas)] },
+  { term: 'Experience in', lines: [list(focusAreas)] },
   { term: 'Working knowledge', lines: [list(workingKnowledge)] },
   { term: 'Conceptual knowledge', lines: [list(conceptualKnowledge)] },
   { term: 'Builds', lines: [builds] },
@@ -36,7 +36,7 @@ const STATS = [
   { value: projects.length, label: 'Major projects' },
   { value: experience.length, label: 'Internships' },
   { value: certifications.length, label: 'Certifications' },
-  { value: spokenLanguages.length, label: 'Languages' },
+  { value: spokenLanguages.length, label: 'Spoken languages' },
 ] as const
 
 export function About() {

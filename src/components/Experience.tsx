@@ -41,7 +41,7 @@ function Entry({ item }: { item: Internship }) {
             </li>
           ))}
         </ul>
-        <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+        <div className="mt-7 flex flex-wrap gap-x-6 gap-y-5">
           <a href={item.doc.href} target="_blank" rel="noopener noreferrer" className="ext">
             {item.doc.label}
             <IconExternal className="h-3.5 w-3.5" />

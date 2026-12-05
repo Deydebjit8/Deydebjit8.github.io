@@ -1,6 +1,6 @@
 /**
  * Single source of truth for every fact shown on the site.
- * Everything here comes from the final Debjit_Dey_Resume.pdf (and the two public project repositories it links to).
+ * Everything here comes from the final Debjit_Dey_Resume.pdf (and the three public GitHub repositories it links to).
  * Nothing is invented. The postal PIN code on the resume is intentionally not published.
  */
 
@@ -28,45 +28,25 @@ export const profile = {
   github: { label: 'github.com/Deydebjit8', href: 'https://github.com/Deydebjit8' },
 } as const
 
-/** "Hands-on experience in ..." from the summary. */
+/** "... academic project and internship experience in ..." from the summary, in the resume's order. */
 export const focusAreas = [
   'Software Development',
   'Machine Learning',
   'Deep Learning',
   'Biomedical NLP',
-  'Graph Neural Networks',
   'Knowledge Graphs',
-  'Computer Vision',
+  'Graph Neural Networks',
   'Full-Stack Web Development',
 ] as const
 
 /** "Working knowledge of ..." from the summary. */
-export const workingKnowledge = [
-  'Python',
-  'Java',
-  'C++',
-  'SQL',
-  'Data Structures and Algorithms',
-  'Object-Oriented Programming',
-  'Django',
-  'FastAPI',
-  'Git',
-  'Docker',
-  'REST APIs',
-] as const
+export const workingKnowledge = ['Python', 'Java', 'C++', 'SQL', 'Django', 'FastAPI', 'REST APIs', 'Git'] as const
 
 /** "... with conceptual knowledge of ..." from the summary. */
 export const conceptualKnowledge = ['AWS', 'Azure', 'Cloud Computing'] as const
 
-/** "Seeking ... roles" from the summary. */
-export const targetRoles = [
-  'Software Developer',
-  'Software Engineer',
-  'AI/ML Engineer',
-  'Cloud',
-  'Data Science',
-  'Technology Consulting/Analyst',
-] as const
+/** "Seeking entry-level ... roles" from the summary. */
+export const targetRoles = ['Software Developer/Engineer', 'AI/ML', 'Data Science', 'Cloud', 'Technology Analyst'] as const
 
 export const builds =
   'Python applications, machine learning projects, and web tools developed through coursework, research and internship work.'
@@ -99,11 +79,9 @@ export const experience: readonly Internship[] = [
     place: 'Tirupati, Andhra Pradesh (Remote)',
     period: 'Jun 2023 – Jul 2023',
     bullets: [
-      'Developed web features for an online learning platform using Python, Django, HTML, CSS, and JavaScript.',
-      'Worked on student registration, login, authentication, course listings, and enrolment.',
-      'Helped implement recorded-lecture access, student feedback, and live-class/chat features with Django Channels.',
-      'Used SQL operations for student, course, and enrolment data; the project supports SQLite and optional MySQL.',
-      'Worked on the optional Razorpay checkout flow, which requires test credentials for payment testing.',
+      'Developed an online learning platform using Python, Django, HTML, CSS, JavaScript and SQL-based data management.',
+      'Implemented user authentication and course/enrolment workflows; contributed to recorded lectures, live-class/chat and student feedback features.',
+      'Worked on SQL data storage/retrieval and optional Razorpay checkout integration.',
     ],
     doc: {
       label: 'View internship certificate',
@@ -176,25 +154,25 @@ export const projects: readonly Project[] = [
     kind: 'M.Sc. Final Year Major Project',
     period: 'Feb 2026 – Jun 2026',
     summary:
-      'A five-layer Explainable AI framework for 30-day hospital readmission risk prediction from unstructured clinical notes.',
+      'A five-layer Explainable AI framework for 30-day hospital readmission-risk prediction from unstructured clinical notes.',
     contributions: [
-      'Designed a five-layer Explainable AI framework for 30-day hospital readmission risk prediction from unstructured clinical notes.',
-      'Performed Named Entity Recognition, Entity Linking, and Clinical Relation Extraction using scispaCy, MeSH, RxNorm, and ClinicalBERT.',
+      'Designed a five-layer Explainable AI framework for 30-day hospital readmission-risk prediction from unstructured clinical notes.',
+      'Performed Named Entity Recognition, Entity Linking and Clinical Relation Extraction using scispaCy, MeSH, RxNorm and ClinicalBERT.',
       'Constructed heterogeneous patient Knowledge Graphs and developed a ClinicalGraphSAGE model using PyTorch Geometric.',
-      'Containerized the inference API with Docker and exposed predictions through a FastAPI REST service with a React frontend.',
-      'Generated plain-English explainable reports highlighting key risk factors for readmission predictions.',
+      'Containerized the inference API with Docker and exposed predictions through FastAPI; developed a React frontend.',
+      'Generated plain-English reports highlighting key readmission-risk factors (94.1% explanation coverage; at least 3 named clinical entities per report).',
     ],
     tech: ['scispaCy', 'MeSH', 'RxNorm', 'ClinicalBERT', 'PyTorch Geometric', 'Docker', 'FastAPI', 'React'],
     metrics: [
       { label: 'NER F1', value: '0.777', basis: 'NCBI Disease' },
-      { label: 'Relation Extraction F1', value: '0.671', basis: 'BC5CDR' },
+      { label: 'Relation Extraction Micro-F1', value: '0.671', basis: 'BC5CDR' },
       { label: 'Entity Linking Acc@1', value: '0.720', basis: 'Manual check, n=40' },
       { label: 'Test AUROC', value: '0.8037', basis: 'MTSamples, heuristic proxy labels; not clinically validated' },
     ],
     outcome: {
       value: '94.1%',
       label: 'explanation coverage',
-      note: '≥3 named clinical entities per report',
+      note: 'at least 3 named clinical entities per report',
     },
     layers: [
       { name: 'Text preprocessing', note: 'Repairs and segments the raw clinical notes.' },
@@ -218,12 +196,12 @@ export const projects: readonly Project[] = [
     summary:
       'A survey of ANN-based information security, with a symmetric-key encryption and decryption heuristic implemented in Python.',
     contributions: [
-      'Implemented a symmetric-key encryption/decryption heuristic in Python as an 8-node feed-forward data-flow (key generation, XOR, index-preserving rearrangement); surveyed ANN-based information-security techniques.',
-      'Built a FastAPI + MySQL REST service with a React/TypeScript/Tailwind client and CLI, backed by a pytest suite, Docker, and GitHub Actions CI.',
-      'Documented limitations (no learning step, no authentication; educational, not production cryptography).',
+      'Implemented a symmetric-key encryption/decryption heuristic in Python as an 8-node fixed data flow (key generation, XOR and index-preserving rearrangement); surveyed ANN-based information-security techniques.',
+      'Built a FastAPI + MySQL REST service with a React/TypeScript/Tailwind client and CLI, supported by pytest tests, Docker and GitHub Actions CI.',
+      'Documented limitations: no learning step or authentication; educational prototype, not production cryptography.',
     ],
     tech: ['Python', 'FastAPI', 'MySQL', 'React', 'TypeScript', 'Tailwind CSS', 'pytest', 'Docker', 'GitHub Actions (CI)'],
-    limitations: 'No learning step and no authentication. Educational, not production cryptography.',
+    limitations: 'No learning step or authentication. Educational prototype, not production cryptography.',
     doc: {
       label: 'View document',
       href: 'https://drive.google.com/file/d/1apa8ohVsdBiB5WmQeoIX7xXwq6sufUW2/view?usp=drivesdk',
@@ -246,14 +224,7 @@ export const skillGroups: readonly SkillGroup[] = [
   { title: 'Programming', items: ['C', 'C++', 'Java', 'Python', 'SQL'] },
   {
     title: 'Computer Science',
-    items: [
-      'Data Structures and Algorithms',
-      'Object-Oriented Programming',
-      'DBMS',
-      'Computer Networks',
-      'Operating Systems',
-      'Software Development',
-    ],
+    items: ['Data Structures and Algorithms', 'Object-Oriented Programming', 'DBMS', 'Computer Networks', 'Operating Systems'],
   },
   {
     title: 'Machine Learning & Data',
@@ -263,17 +234,17 @@ export const skillGroups: readonly SkillGroup[] = [
       'Matplotlib',
       'Scikit-learn',
       'TensorFlow',
+      'PyTorch',
       'OpenCV',
       'Machine Learning',
       'Deep Learning',
       'CNN',
       'LSTM',
       'Computer Vision',
-      'Image Captioning',
     ],
   },
   {
-    title: 'AI & NLP',
+    title: 'Biomedical NLP & Graphs',
     items: [
       'ClinicalBERT',
       'scispaCy',
@@ -281,20 +252,19 @@ export const skillGroups: readonly SkillGroup[] = [
       'Named Entity Recognition',
       'Entity Linking',
       'Relation Extraction',
-      'Graph Neural Networks',
       'Knowledge Graphs',
-      'PyTorch',
+      'Graph Neural Networks',
       'PyTorch Geometric',
     ],
   },
   {
     title: 'Database & Web',
-    items: ['MySQL', 'MongoDB', 'HTML', 'CSS', 'JavaScript', 'Django', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS'],
+    items: ['MySQL', 'MongoDB', 'HTML', 'CSS', 'JavaScript', 'Django', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS', 'REST APIs'],
   },
   {
     title: 'Cloud & DevOps',
-    items: ['Docker', 'Git', 'GitHub', 'GitHub Actions (CI)', 'REST APIs'],
-    conceptual: ['Amazon Web Services (AWS)', 'Microsoft Azure', 'Cloud Computing'],
+    items: ['Docker', 'Git', 'GitHub', 'GitHub Actions (CI)'],
+    conceptual: ['AWS', 'Microsoft Azure', 'Cloud Computing'],
   },
   {
     title: 'Tools & OS',
@@ -323,7 +293,6 @@ export const skillUsage: ReadonlyArray<{ id: UsageId; label: string; skills: rea
       'Docker',
       'FastAPI',
       'React',
-      'REST APIs',
     ],
   },
   {
@@ -356,7 +325,7 @@ export const education: readonly EducationEntry[] = [
     degree: 'M.Sc. in Computer Science',
     institution: 'University of Calcutta, West Bengal',
     period: '2024–2026',
-    extra: { label: 'Seminar', text: 'Image Caption Generation using CNN-LSTM Architecture' },
+    extra: { label: 'Seminar', text: 'Image Caption Generation using CNN–LSTM Architecture' },
     score: { label: 'CGPA', value: '6.453' },
   },
   {

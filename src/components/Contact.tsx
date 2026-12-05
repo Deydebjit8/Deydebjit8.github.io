@@ -100,7 +100,7 @@ function ContactRow({ row }: { row: Row }) {
 }
 
 export function Contact() {
-  const roles = `${targetRoles.slice(0, -1).join(', ')}, or ${targetRoles[targetRoles.length - 1]}`
+  const roles = `${targetRoles.slice(0, -1).join(', ')} or ${targetRoles[targetRoles.length - 1]}`
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative">
       <div className="wrap relative pt-[clamp(3.5rem,7vw,6rem)] pb-[clamp(4.5rem,9vw,7.5rem)]">
@@ -120,7 +120,7 @@ export function Contact() {
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-8 max-w-[46ch] text-[1.1rem] leading-relaxed text-fg-2">Open to {roles} roles.</p>
+              <p className="mt-8 max-w-[46ch] text-[1.1rem] leading-relaxed text-fg-2">Seeking entry-level {roles} roles.</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
                 <Magnetic strength={0.2}>
                   <a href={`mailto:${profile.email}`} className="btn btn-solid">

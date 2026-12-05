@@ -57,7 +57,7 @@ export function Nav() {
           initial={{ y: -24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.4, ease: EASE }}
-          className="pointer-events-auto flex items-center gap-1 rounded-[0.95rem] border border-line bg-ink/85 p-1.5 backdrop-blur-md"
+          className="pointer-events-auto flex items-center gap-2 rounded-[0.95rem] min-[900px]:gap-1 border border-line bg-ink/85 p-1.5 backdrop-blur-md"
         >
           <a
             href="#home"

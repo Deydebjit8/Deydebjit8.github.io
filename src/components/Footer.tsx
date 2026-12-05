@@ -10,7 +10,7 @@ export function Footer() {
         </p>
         <p>Thanks for visiting.</p>
         <p>Set in Newsreader and Hanken Grotesk. Built with React, Three.js and Framer Motion.</p>
-        <ul className="flex items-center gap-1" aria-label="Find me on">
+        <ul className="flex items-center gap-2" aria-label="Find me on">
           <li>
             <a href={profile.github.href} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" className="relative grid h-9 w-9 place-items-center rounded-[0.6rem] text-fg-2 transition-colors before:absolute before:-inset-1 hover:text-fg">
               <IconGithub />

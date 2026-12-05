@@ -1,8 +1,8 @@
 # Debjit Dey: portfolio
 
-A dark, editorial portfolio with a single moving light behind it, built from my CV. Live at <https://deydebjit8.github.io/>.
+A dark, editorial portfolio with a single moving light behind it and an optional light theme, built from my CV. Live at <https://deydebjit8.github.io/>.
 
-Site content is maintained in `src/data/resume.ts` and grounded in `Debjit_Dey_Resume.pdf` and the linked public GitHub repositories, including the internship project. Project limitations and evaluation caveats are kept visible; no unverified metrics or functionality are added. The five CHARTA layer names follow the pipeline described in that project's README.
+Site content is maintained in `src/data/resume.ts` and follows the CV (`public/Debjit_Dey_Resume.pdf`); the three public GitHub repositories it links to are used only to keep project descriptions consistent. Project limitations and evaluation caveats are kept visible; no unverified metrics or functionality are added. The five CHARTA layer names follow the pipeline described in that project's README.
 
 ## Stack
 
@@ -15,6 +15,7 @@ Site content is maintained in `src/data/resume.ts` and grounded in `Debjit_Dey_R
 
 - Hero with the name set large, a portrait that follows the pointer slightly, and the lamp behind it. The lamp moves to a new place for each section as you scroll.
 - About, Experience timeline, Projects, Skills, Education, Certifications, Contact
+- Dark by default, with a light theme from the toggle in the navigation (the choice is kept in the browser). The 3D lamp is dark-theme only; the light theme uses a CSS backdrop.
 - Projects: CHARTA as an exploded view of its five layers (the layers light in turn; hover, focus or tap one in the list to hold it) with the reported metrics and their evaluation setups; the B.Sc. project as a small schematic of its 8-node data flow, with its documented limits next to it
 - Skills grouped as on the CV, with a toggle that underlines the skills used in CHARTA, the B.Sc. project or the SNB internship. Only skills named in those CV bullets are underlined.
 - Floating navigation with a mobile menu, a skip link, keyboard focus styles and an active-section indicator
@@ -23,7 +24,7 @@ Site content is maintained in `src/data/resume.ts` and grounded in `Debjit_Dey_R
 
 ## Devices and browsers
 
-The layout is mobile-first and responsive, so it works in a normal mobile browser without "desktop site" mode. It was checked from 280 px wide (folded phones) to 2560 px, in portrait and landscape phone sizes, with `prefers-reduced-motion`, with the 3D scene off, and with an automated accessibility scan (axe) that reported no violations. Grey text was measured against the lit background and stays above 4.5:1.
+The layout is mobile-first and responsive, so it works in a normal mobile browser without "desktop site" mode. It was checked from 280 px wide (folded phones) to 2560 px, in portrait and landscape phone sizes, with `prefers-reduced-motion`, with the 3D scene off, and with an automated accessibility scan (axe) that reported no violations in either theme. Text was measured against the rendered background (lit scene included) and stays above 4.5:1 in both themes.
 
 - Targets: Chrome, Edge, Opera and Samsung Internet 111+, Safari on macOS, iOS and iPadOS 16.4+, Firefox 128+. That covers Windows, macOS, Linux, Android, iOS, iPadOS and ChromeOS.
 - Touch: every button and link has a hit area of at least 44 px, hover effects apply only where a pointer can hover, and the page stays inside the notch safe area in landscape.

@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react'
 export type Theme = 'dark' | 'light'
 
 const KEY = 'theme'
-const META = { dark: '#0a0b0e', light: '#f6f3ec' } as const
+const META = { dark: '#081226', light: '#F4F7FF' } as const
 const listeners = new Set<() => void>()
 
 /** The theme is stored on <html data-theme>. An inline script in index.html sets it before first paint. */
