@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { certifications } from '../data/resume'
 import { EASE } from '../lib/utils'
 import { IconExternal } from './ui/Icons'
@@ -9,7 +9,7 @@ export function Certifications() {
     <Section id="certifications" nav="certifications" title="Certifications" note={`${certifications.length} entries, from 2021 to 2026`}>
       <div>
         {certifications.map((c, i) => (
-          <motion.div
+          <m.div
             key={c.title}
             className="row grid grid-cols-1 gap-x-8 gap-y-2 py-6 sm:grid-cols-[5rem_1fr_auto] sm:items-baseline"
             initial={{ opacity: 0, y: 10 }}
@@ -30,7 +30,7 @@ export function Certifications() {
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </Section>

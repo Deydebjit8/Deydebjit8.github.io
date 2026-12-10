@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import {
   builds,
   certifications,
@@ -62,7 +62,7 @@ export function About() {
 
       <dl className="mt-14 border-t border-line">
         {rows.map((r, i) => (
-          <motion.div
+          <m.div
             key={r.term}
             className="grid grid-cols-1 gap-x-8 gap-y-1 border-b border-line py-5 sm:grid-cols-[12rem_1fr]"
             initial={{ opacity: 0, y: 10 }}
@@ -78,7 +78,7 @@ export function About() {
                 </span>
               ))}
             </dd>
-          </motion.div>
+          </m.div>
         ))}
       </dl>
     </Section>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useStage } from '../lib/stages'
 
 /**
  * Tracks which <section> is crossing the middle of the viewport.
@@ -7,6 +8,8 @@ import { useEffect, useState } from 'react'
  */
 export function useActiveSection(initial = 'home'): string {
   const [active, setActive] = useState(initial)
+  // Sections mount in stages (lib/stages.ts), so look again whenever one more has arrived.
+  const stage = useStage()
 
   useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section[id]'))
@@ -21,7 +24,7 @@ export function useActiveSection(initial = 'home'): string {
     )
     sections.forEach((s) => io.observe(s))
     return () => io.disconnect()
-  }, [])
+  }, [stage])
 
   return active
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useInView, useTransform, type Variants } from 'framer-motion'
+import { m, useInView, useTransform, type Variants } from 'framer-motion'
 import { profile } from '../data/resume'
 import { usePointerParallax } from '../hooks/usePointerParallax'
 import { EASE, RESUME_FILENAME, RESUME_URL, asset } from '../lib/utils'
@@ -20,17 +20,19 @@ const line: Variants = {
   show: { y: 0, transition: { duration: 1.1, ease: EASE } },
 }
 
-/** Local time where he lives. Rendered after mount, so the server-less build never ships a stale minute. */
+/** India keeps one fixed offset (UTC+05:30, no daylight saving), so plain date arithmetic is exact and needs no Intl data. */
+const IST_OFFSET_MS = 330 * 60_000
+const two = (n: number) => String(n).padStart(2, '0')
+function istTime(): string {
+  const d = new Date(Date.now() + IST_OFFSET_MS)
+  return `${two(d.getUTCHours())}:${two(d.getUTCMinutes())}`
+}
+
+/** Local time where he lives, filled in after mount and refreshed every 15 s. */
 function LocalTime() {
   const [time, setTime] = useState('')
   useEffect(() => {
-    let fmt: Intl.DateTimeFormat
-    try {
-      fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' })
-    } catch {
-      return
-    }
-    const tick = () => setTime(fmt.format(new Date()))
+    const tick = () => setTime(istTime())
     tick()
     const id = window.setInterval(tick, 15000)
     return () => window.clearInterval(id)
@@ -54,13 +56,15 @@ export function Hero() {
     <section id="home" ref={ref} aria-labelledby="hero-title" className="relative isolate overflow-clip">
       <div className="hero-wrap wrap flex min-h-[100svh] flex-col pt-20 pb-12 lg:static lg:justify-end lg:pt-28 lg:pb-16">
         {/* Phones and tablets: the portrait stands above the name. Desktop: it stands at the right edge. */}
-        <motion.div
+        <m.div
           className="hero-portrait order-1 mx-auto aspect-[1000/1278] w-[min(58vw,22rem)] lg:absolute lg:right-[max(0rem,calc((100%-76rem)/2-2rem))] lg:bottom-0 lg:order-2 lg:mx-0 lg:h-[min(94svh,62rem)] lg:w-auto"
-          initial={{ opacity: 0, y: 24 }}
+          // 0.01, not 0: Chrome ignores an image at opacity 0 until its fade has ended, which would report the portrait
+          // as painted ~2 s late. At 1% it is invisible and counts from the first frame.
+          initial={{ opacity: 0.01, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.5, delay: 0.2, ease: EASE }}
         >
-          <motion.div className="h-full w-full" style={{ x: portraitX, y: portraitY }}>
+          <m.div className="h-full w-full" style={{ x: portraitX, y: portraitY }}>
             <img
               src={asset('portrait-1000.webp')}
               srcSet={`${asset('portrait-640.webp')} 640w, ${asset('portrait-1000.webp')} 1000w`}
@@ -73,55 +77,55 @@ export function Hero() {
               draggable={false}
               className="portrait h-full w-full object-contain object-bottom"
             />
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="hero-text relative z-10 order-2 -mt-14 max-w-[44rem] lg:order-1 lg:mt-0 lg:max-w-[46rem]"
           variants={container}
           initial="hidden"
           animate="show"
         >
-          <motion.p
+          <m.p
             variants={rise}
             className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-line bg-ink/60 px-3.5 py-1.5 text-[0.88rem] text-fg-2 backdrop-blur-sm"
           >
             <span className="pulse-dot" aria-hidden="true" />
             Open to work
-          </motion.p>
+          </m.p>
 
           <h1
             id="hero-title"
             className="hero-h1 font-display text-[clamp(4.5rem,21vw,7rem)] leading-[0.88] tracking-[-0.04em] lg:text-[clamp(7rem,12vw,12.5rem)]"
           >
             <span className="-mb-[0.2em] block overflow-hidden pb-[0.2em]">
-              <motion.span variants={line} className="block">
+              <m.span variants={line} className="block">
                 Debjit{' '}
-              </motion.span>
+              </m.span>
             </span>
             <span className="-mb-[0.2em] block overflow-hidden pb-[0.2em]">
-              <motion.span variants={line} className="block">
+              <m.span variants={line} className="block">
                 Dey<span className="text-tie" aria-hidden="true">.</span>
-              </motion.span>
+              </m.span>
             </span>
           </h1>
 
-          <motion.p
+          <m.p
             variants={rise}
             className="hero-title mt-5 font-display text-[clamp(1.4rem,6.4vw,1.7rem)] leading-snug tracking-[-0.01em] md:text-[2.05rem]"
           >
             {profile.title}
-          </motion.p>
+          </m.p>
 
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <TypedRoles />
-          </motion.div>
+          </m.div>
 
-          <motion.p variants={rise} className="hero-intro mt-4 max-w-[35rem] text-[1.06rem] text-fg-2 md:text-[1.15rem] md:leading-relaxed">
+          <m.p variants={rise} className="hero-intro mt-4 max-w-[35rem] text-[1.06rem] text-fg-2 md:text-[1.15rem] md:leading-relaxed">
             {profile.intro}
-          </motion.p>
+          </m.p>
 
-          <motion.div variants={rise} className="hero-cta mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <m.div variants={rise} className="hero-cta mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
             <Magnetic strength={0.22}>
               <a href="#projects" className="btn btn-solid">
                 View my work
@@ -132,16 +136,16 @@ export function Hero() {
               <IconDownload className="h-4 w-4" />
               Download resume
             </a>
-          </motion.div>
+          </m.div>
 
-          <motion.ul variants={rise} className="hero-meta mt-9 flex flex-wrap gap-x-8 gap-y-1.5 text-[0.93rem] text-fg-3">
+          <m.ul variants={rise} className="hero-meta mt-9 flex flex-wrap gap-x-8 gap-y-1.5 text-[0.93rem] text-fg-3">
             <li>
               {profile.location}
               <LocalTime />
             </li>
             <li>Seeking entry-level software, AI/ML, data science, cloud and technology analyst roles</li>
-          </motion.ul>
-        </motion.div>
+          </m.ul>
+        </m.div>
       </div>
     </section>
   )

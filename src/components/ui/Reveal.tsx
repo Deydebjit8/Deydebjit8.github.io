@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { EASE } from '../../lib/utils'
 
 interface RevealProps {
@@ -13,7 +13,7 @@ interface RevealProps {
 /** The one entrance the page uses below the hero: a short fade and rise, once. */
 export function Reveal({ children, delay = 0, y = 14, className }: RevealProps) {
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -21,6 +21,6 @@ export function Reveal({ children, delay = 0, y = 14, className }: RevealProps) 
       transition={{ duration: 0.8, delay, ease: EASE }}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }

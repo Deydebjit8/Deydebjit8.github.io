@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { skillGroups, skillUsage, type UsageId } from '../data/resume'
 import { EASE, cx } from '../lib/utils'
 import { Reveal } from './ui/Reveal'
@@ -50,7 +50,7 @@ export function Skills() {
                 type="button"
                 className="toggle"
                 aria-pressed={mode === u.id}
-                onClick={() => setMode((m) => (m === u.id ? null : u.id))}
+                onClick={() => setMode((cur) => (cur === u.id ? null : u.id))}
               >
                 {u.label}
               </button>
@@ -64,7 +64,7 @@ export function Skills() {
 
       <div className="mt-8">
         {shown.map((g, i) => (
-          <motion.div
+          <m.div
             key={g.title}
             className="row grid grid-cols-1 gap-x-8 gap-y-2 py-5 sm:grid-cols-[11.5rem_1fr]"
             initial={{ opacity: 0, y: 10 }}
@@ -98,7 +98,7 @@ export function Skills() {
                 </p>
               ) : null}
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </Section>

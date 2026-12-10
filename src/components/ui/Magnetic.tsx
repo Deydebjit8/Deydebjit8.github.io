@@ -1,5 +1,5 @@
 import { useRef, type PointerEvent, type ReactNode } from 'react'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { m, useMotionValue, useSpring } from 'framer-motion'
 import { useFinePointer, usePrefersReducedMotion } from '../../hooks/useMedia'
 import { cx } from '../../lib/utils'
 
@@ -33,7 +33,7 @@ export function Magnetic({ children, strength = 0.3, className }: MagneticProps)
   }
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={cx('-m-3 inline-block p-3', className)}
       style={{ x: sx, y: sy }}
@@ -41,6 +41,6 @@ export function Magnetic({ children, strength = 0.3, className }: MagneticProps)
       onPointerLeave={onLeave}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { EASE, RESUME_FILENAME, RESUME_URL } from '../lib/utils'
 import { ThemeToggle } from './ThemeToggle'
@@ -21,6 +21,53 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const markRef = useRef<HTMLSpanElement>(null)
+
+  // The dot under the current link: one element that glides between links. It replaces a Framer Motion shared-layout
+  // animation, whose layout engine cost more to load than the rest of the page's motion. Positions are read after
+  // layout (a ResizeObserver reports once, after the first layout), so nothing forces layout before the first paint.
+  const placeRef = useRef<(glide: boolean) => void>(() => {})
+  const placedOnce = useRef(false)
+  useEffect(() => {
+    const box = listRef.current
+    const mark = markRef.current
+    if (!box || !mark) return
+    let raf = 0
+    placeRef.current = (glide) => {
+      const link = box.querySelector<HTMLElement>('a[aria-current="location"]')
+      // Below 900px the list is display:none (offsetParent is null): there is nothing to mark.
+      if (!link || box.offsetParent === null) {
+        mark.style.opacity = '0'
+        return
+      }
+      if (!glide) {
+        // First placement, a resize or a web-font swap: jump. Only a change of section glides.
+        mark.dataset.jump = ''
+        cancelAnimationFrame(raf)
+        raf = requestAnimationFrame(() => delete mark.dataset.jump)
+      }
+      mark.style.transform = `translateX(${link.offsetLeft + link.offsetWidth / 2 - 2}px)`
+      mark.style.opacity = '1'
+    }
+    if (typeof ResizeObserver !== 'function') {
+      placeRef.current(false)
+      return
+    }
+    const ro = new ResizeObserver(() => placeRef.current(false))
+    ro.observe(box)
+    return () => {
+      ro.disconnect()
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+  useEffect(() => {
+    if (!placedOnce.current) {
+      placedOnce.current = true // the observer places the dot for the first time
+      return
+    }
+    placeRef.current(true)
+  }, [active])
 
   // Mobile menu: lock page scroll, make the page inert, close on Escape or when widened to desktop.
   useEffect(() => {
@@ -52,7 +99,7 @@ export function Nav() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4">
-        <motion.nav
+        <m.nav
           aria-label="Primary"
           initial={{ y: -24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -68,27 +115,26 @@ export function Nav() {
             DD
           </a>
 
-          <ul className="hidden items-center min-[900px]:flex">
-            {LINKS.map((l) => (
-              <li key={l.id}>
-                <a
-                  href={`#${l.id}`}
-                  aria-current={active === l.id ? 'location' : undefined}
-                  className="relative block px-3.5 py-2 text-[0.9rem] font-medium text-fg-2 transition-colors before:absolute before:inset-x-0 before:-inset-y-1 hover:text-fg aria-[current=location]:text-fg"
-                >
-                  {l.label}
-                  {active === l.id ? (
-                    <motion.span
-                      layoutId="nav-mark"
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 mx-auto h-1 w-1 rounded-full bg-tie"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    />
-                  ) : null}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div ref={listRef} className="relative hidden min-[900px]:block">
+            <ul className="flex items-center">
+              {LINKS.map((l) => (
+                <li key={l.id}>
+                  <a
+                    href={`#${l.id}`}
+                    aria-current={active === l.id ? 'location' : undefined}
+                    className="relative block px-3.5 py-2 text-[0.9rem] font-medium text-fg-2 transition-colors before:absolute before:inset-x-0 before:-inset-y-1 hover:text-fg aria-[current=location]:text-fg"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <span
+              ref={markRef}
+              aria-hidden="true"
+              className="nav-mark pointer-events-none absolute bottom-0 left-0 h-1 w-1 rounded-full bg-tie opacity-0"
+            />
+          </div>
 
           <a
             href={RESUME_URL}
@@ -112,12 +158,12 @@ export function Nav() {
           >
             {open ? <IconClose /> : <IconMenu />}
           </button>
-        </motion.nav>
+        </m.nav>
       </header>
 
       <AnimatePresence>
         {open ? (
-          <motion.nav
+          <m.nav
             id="mobile-menu"
             ref={menuRef}
             aria-label="Site menu"
@@ -129,7 +175,7 @@ export function Nav() {
           >
             <ul>
               {LINKS.map((l, i) => (
-                <motion.li
+                <m.li
                   key={l.id}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -143,10 +189,10 @@ export function Nav() {
                   >
                     {l.label}
                   </a>
-                </motion.li>
+                </m.li>
               ))}
             </ul>
-            <motion.a
+            <m.a
               href={RESUME_URL}
               download={RESUME_FILENAME}
               onClick={() => setOpen(false)}
@@ -157,8 +203,8 @@ export function Nav() {
             >
               <IconDownload className="h-[1.1rem] w-[1.1rem]" />
               Download resume
-            </motion.a>
-          </motion.nav>
+            </m.a>
+          </m.nav>
         ) : null}
       </AnimatePresence>
     </>

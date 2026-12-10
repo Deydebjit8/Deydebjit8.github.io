@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { education } from '../data/resume'
 import { EASE } from '../lib/utils'
 import { Section } from './ui/Section'
@@ -8,7 +8,7 @@ export function Education() {
     <Section id="education" title="Education" note="Computer Science at M.Sc. and B.Sc. level">
       <div>
         {education.map((e, i) => (
-          <motion.div
+          <m.div
             key={e.id}
             className="row grid grid-cols-1 gap-x-8 gap-y-2 py-7 sm:grid-cols-[7.5rem_1fr_auto] sm:items-baseline"
             initial={{ opacity: 0, y: 10 }}
@@ -33,7 +33,7 @@ export function Education() {
                 {e.score.unit}
               </span>
             </p>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </Section>

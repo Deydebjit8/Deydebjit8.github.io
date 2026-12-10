@@ -98,6 +98,9 @@
     color-scheme: dark;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    /* Sections mount after the first paint (lib/stages.ts): hold the scrollbar's space from the start, or a desktop
+       browser with classic scrollbars would nudge the hero sideways when the page grows tall enough to need one. */
+    scrollbar-gutter: stable;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
   }
@@ -571,6 +574,21 @@
   }
   .marquee-group[aria-hidden="true"] {
     display: none;
+  }
+}
+
+/* The dot under the current nav link. components/Nav.tsx moves it with a transform; this makes the move a glide. */
+.nav-mark {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s;
+}
+.nav-mark[data-jump] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-mark {
+    transition: none;
   }
 }
 

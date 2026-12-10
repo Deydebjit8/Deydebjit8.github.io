@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useInView, useScroll, useSpring } from 'framer-motion'
+import { m, useInView, useScroll, useSpring } from 'framer-motion'
 import { experience, type Internship } from '../data/resume'
 import { cx } from '../lib/utils'
 import { IconExternal } from './ui/Icons'
@@ -69,7 +69,7 @@ export function Experience() {
     <Section id="experience" title="Experience" note="Two internships, 2022 to 2023">
       <ol ref={listRef} className="relative">
         <span aria-hidden="true" className={cx('absolute top-2 bottom-2 left-1 w-px bg-line-2', LINE_X)} />
-        <motion.span
+        <m.span
           aria-hidden="true"
           style={{ scaleY: fill }}
           className={cx('absolute top-2 bottom-2 left-1 w-px origin-top bg-fg', LINE_X)}
