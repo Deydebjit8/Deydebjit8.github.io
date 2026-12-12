@@ -1,0 +1,31 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Asia/Kolkata
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: Deps
+    groups:
+      # Patch and minor releases arrive as one pull request. three.js ships breaking changes in 0.x minors,
+      # so it and its types get a pull request of their own. Majors are always separate.
+      minor-and-patch:
+        update-types: [minor, patch]
+        exclude-patterns: [three, "@types/three"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Asia/Kolkata
+    commit-message:
+      prefix: Deps
+    groups:
+      actions:
+        patterns: ["*"]

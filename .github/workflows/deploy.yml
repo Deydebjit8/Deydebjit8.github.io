@@ -51,6 +51,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Nothing is published unless the built site loads cleanly, passes the accessibility scan and keeps its
+      # Lighthouse scores (scripts/smoke.mjs, scripts/lighthouse-budget.mjs; the runner's Google Chrome does the browsing).
+      - name: Check the built site
+        run: npm run check
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:

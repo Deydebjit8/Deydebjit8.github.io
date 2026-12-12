@@ -40,6 +40,7 @@ The layout is mobile-first and responsive, so it works in a normal mobile browse
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # typecheck + production build into dist/
+npm run check      # after a build: smoke test + Lighthouse budget (needs Google Chrome, or set CHROME_PATH)
 npm run preview    # serve the production build
 ```
 
@@ -57,6 +58,13 @@ All text lives in [`src/data/resume.ts`](src/data/resume.ts). Edit it there and 
 Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes it to GitHub Pages. In the repository settings, Pages must use **GitHub Actions** as its source.
 
 A repository named `<username>.github.io` is served from the root of that domain. For any other repository name the workflow sets the base path and canonical URL automatically.
+
+Before anything is published, the workflow runs `npm run check` on the built site, and a failing check stops the deploy, so the live site stays on the last good version:
+
+- [`scripts/smoke.mjs`](scripts/smoke.mjs) opens the build in real Chrome at phone and desktop size, in both themes. It fails on console messages, script errors or failed requests, a missing section, sideways scrolling, a broken download (CV, sitemap, icons) and any axe violation (WCAG 2.2 AA plus best practices).
+- [`scripts/lighthouse-budget.mjs`](scripts/lighthouse-budget.mjs) fails when Lighthouse drops below a budget: performance 90 on mobile and 95 on desktop, and 95 for accessibility, best practices and SEO. A form factor passes if any of three runs meets the budget, which absorbs a noisy runner.
+
+The same checks run on pull requests ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). [Dependabot](.github/dependabot.yml) opens one pull request a week for npm updates (three.js on its own) and one for GitHub Actions.
 
 ## Design decisions
 
