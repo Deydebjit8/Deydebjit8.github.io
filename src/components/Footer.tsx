@@ -1,12 +1,21 @@
+import { useSyncExternalStore } from 'react'
 import { profile } from '../data/resume'
 import { IconArrowUp, IconGithub, IconLinkedin, IconMail } from './ui/Icons'
 
+const never = () => () => {}
+
+/** The prerendered page says the year it was built; once the browser has taken over it says the current year. */
+function useYear(): number {
+  return useSyncExternalStore(never, () => new Date().getFullYear(), () => __BUILD_YEAR__)
+}
+
 export function Footer() {
+  const year = useYear()
   return (
     <footer className="relative z-10 border-t border-line py-9">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[0.9rem] text-fg-3">
         <p>
-          © {new Date().getFullYear()} {profile.name}
+          © {year} {profile.name}
         </p>
         <p>Thanks for visiting.</p>
         <p>Set in Newsreader and Hanken Grotesk. Built with React, Three.js and Framer Motion.</p>

@@ -46,8 +46,15 @@ async function checkFiles(origin) {
       (type !== 'application/pdf' || body.subarray(0, 4).toString() === '%PDF')
     check('files', good, `${path}: ${res.status} ${kind}, ${body.length} bytes`)
   }
-  const left = readFileSync('dist/index.html', 'utf8').match(/%VITE_[A-Z_]+%|%BASE_URL%|__SITE_URL__/g)
+  const html = readFileSync('dist/index.html', 'utf8')
+  const left = html.match(/%VITE_[A-Z_]+%|%BASE_URL%|__SITE_URL__/g)
   check('files', !left, `index.html has no unfilled placeholders${left ? ` (${[...new Set(left)].join(', ')})` : ''}`)
+
+  // The page is prerendered (scripts/prerender.mjs): what a crawler or a text-only reader gets without running any
+  // script must already hold the whole page, not an empty #root.
+  const absent = [...SECTIONS.map((id) => `id="${id}"`), '<h1', '<footer'].filter((piece) => !html.includes(piece))
+  const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ')
+  check('files', absent.length === 0 && text.length > 6000, `index.html holds the prerendered page without running scripts (${text.length} characters of text${absent.length ? `, missing ${absent.join(', ')}` : ''})`)
 }
 
 async function checkRun(browser, origin, { name, theme, device, interact }) {

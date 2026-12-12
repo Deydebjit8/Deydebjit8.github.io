@@ -27,6 +27,8 @@ export default defineConfig(({ mode }) => {
     // "/" for a user site (<user>.github.io); the deploy workflow sets VITE_BASE=/<repo>/ for project sites.
     base: env.VITE_BASE || '/',
     plugins: [react(), tailwindcss(), siteUrlPlugin(siteUrl)],
+    // The footer's first render must match the prerendered HTML, which carries the year of the build (see Footer.tsx).
+    define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
     build: {
       target: 'es2022',
       sourcemap: false,

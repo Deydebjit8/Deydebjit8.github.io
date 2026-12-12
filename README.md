@@ -21,7 +21,7 @@ Site content is maintained in `src/data/resume.ts` and follows the CV (`public/D
 - Floating navigation with a mobile menu, a skip link, keyboard focus styles and an active-section indicator
 - Respects `prefers-reduced-motion`; uses fewer particles on phones; the 3D scene loads after the page is interactive and is skipped when WebGL 2 is unavailable, data-saver is on, or the browser renders WebGL in software (where it would stall the page). A plain CSS backdrop takes its place. Add `?3d=on` to the URL to force the scene, `?3d=off` to remove it.
 - Self-hosted, subsetted fonts (Newsreader, Hanken Grotesk, JetBrains Mono) and a downloadable copy of the CV
-- Light on a phone: Lighthouse 13.7 reports Performance 100 for both the mobile preset (simulated slow 4G, 4× CPU slowdown) and desktop, on a local gzip build. The navigation and hero render first, every other section mounts in its own idle slot right after the first paint, Framer Motion loads only its animation features, and the WebGL check runs in a Web Worker.
+- Light on a phone: Lighthouse 13.7 reports Performance 100 for both the mobile preset (simulated slow 4G, 4× CPU slowdown) and desktop, on a local gzip build. The build prerenders the page, so the HTML already holds every section (readable by search engines, link previews and readers that run no JavaScript), and React attaches to a section only when it comes within a screen of the viewport or is touched. Framer Motion loads only its animation features, and the WebGL check runs in a Web Worker.
 
 ## Devices and browsers
 
@@ -39,7 +39,7 @@ The layout is mobile-first and responsive, so it works in a normal mobile browse
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # typecheck + production build into dist/
+npm run build      # typecheck + production build into dist/, with the page prerendered into dist/index.html
 npm run check      # after a build: smoke test + Lighthouse budget (needs Google Chrome, or set CHROME_PATH)
 npm run preview    # serve the production build
 ```
