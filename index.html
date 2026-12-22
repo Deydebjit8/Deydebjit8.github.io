@@ -101,6 +101,8 @@
       html[data-theme="light"], html[data-theme="light"] body { background: #D6ECFB; }
       noscript { display: block; max-width: 40rem; margin: 0 auto; padding: 6rem 1.5rem; color: #EAF2FF; font: 1.0625rem/1.6 system-ui, sans-serif; }
       noscript a { color: #60A5FA; }
+      /* The note's title is a heading by role, not an <h1>: the prerendered page already has the one real <h1>. */
+      noscript [role="heading"] { margin: 0.67em 0; font-size: 2em; font-weight: 700; }
       #legacy-note { position: relative; z-index: 120; max-width: 40rem; margin: 0 auto; padding: 5.5rem 1.5rem 1rem; color: #ece9e2; font: 1rem/1.6 system-ui, sans-serif; }
       #legacy-note p { margin: 0 0 0.75rem; }
       #legacy-note a { color: #a9c0ff; }
@@ -140,7 +142,7 @@
       })()
     </script>
     <noscript>
-      <h1>Debjit Dey</h1>
+      <p role="heading" aria-level="1">Debjit Dey</p>
       <p>Computer Science postgraduate</p>
       <p>
         Computer Science postgraduate with academic project and internship experience in software development, machine

@@ -55,6 +55,8 @@ async function checkFiles(origin) {
   const absent = [...SECTIONS.map((id) => `id="${id}"`), '<h1', '<footer'].filter((piece) => !html.includes(piece))
   const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ')
   check('files', absent.length === 0 && text.length > 6000, `index.html holds the prerendered page without running scripts (${text.length} characters of text${absent.length ? `, missing ${absent.join(', ')}` : ''})`)
+  const h1s = (html.match(/<h1[\s>]/g) ?? []).length
+  check('files', h1s === 1, `index.html has exactly one <h1> (${h1s})`)
 }
 
 async function checkRun(browser, origin, { name, theme, device, interact }) {
