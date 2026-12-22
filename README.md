@@ -73,7 +73,7 @@ The same checks run on pull requests ([`.github/workflows/ci.yml`](.github/workf
 - A scroll-progress indicator and numbered project entries provide orientation without adding extra navigation.
 - A dark-first palette with an optional light theme; the WebGL lamp remains decorative and falls back to CSS when unsupported or when reduced motion/data-saving settings apply.
 - A typed hero line cycles through documented areas of work, while the Skills section supports group filters and project/internship usage highlighting.
-- The contact message form opens the visitor's email application; this static site does not store or transmit form submissions.
+- The contact message form sends the message to the owner's inbox through [FormSubmit](https://formsubmit.co), a third-party form-to-email service, because a static site has no server of its own; the form says so beside the button, and this site stores nothing. If the service cannot be reached, the form keeps the typed text and offers "Open email app" and "Open in Gmail" links instead. FormSubmit asks for a one-time confirmation click in the owner's inbox on the first message.
 - Social/contact links and a compact footer complete the page.
 
 Intentionally excluded: skill-percentage bars, years-of-experience counters, fabricated project metrics, and a Publications section until there is genuine material to list.
