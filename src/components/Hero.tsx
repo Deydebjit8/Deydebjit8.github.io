@@ -54,7 +54,9 @@ export function Hero() {
 
   return (
     <section id="home" ref={ref} aria-labelledby="hero-title" className="relative isolate overflow-clip">
-      <div className="hero-wrap wrap flex min-h-[100svh] flex-col pt-20 pb-12 lg:static lg:justify-end lg:pt-28 lg:pb-16">
+      {/* The hero fills the first screen, but never more than its content needs: on a tall window (a phone in "Desktop site"
+          mode, a tablet held upright, a portrait or very large monitor) a full-height hero would leave a blank band. */}
+      <div className="hero-wrap wrap flex min-h-[min(100svh,56rem)] flex-col pt-20 pb-12 lg:static lg:min-h-[min(100svh,68rem)] lg:justify-end lg:pt-28 lg:pb-16">
         {/* Phones and tablets: the portrait stands above the name. Desktop: it stands at the right edge. */}
         <m.div
           className="hero-portrait order-1 mx-auto aspect-[1000/1278] w-[min(58vw,22rem)] lg:absolute lg:right-[max(0rem,calc((100%-76rem)/2-2rem))] lg:bottom-0 lg:order-2 lg:mx-0 lg:h-[min(94svh,62rem)] lg:w-auto"
