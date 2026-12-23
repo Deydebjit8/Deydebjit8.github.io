@@ -552,6 +552,10 @@
   align-items: center;
   animation: marquee 55s linear infinite;
 }
+/* The logo colours are picked for the dark theme; deepen them a little on the pale light theme. */
+:root[data-theme="light"] .marquee svg {
+  filter: brightness(0.8);
+}
 @media (hover: hover) {
   .marquee:hover .marquee-group {
     animation-play-state: paused;

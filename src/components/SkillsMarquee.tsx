@@ -1,3 +1,5 @@
+import { asset } from '../lib/utils'
+
 /** Every item below is named in the resume's Skills section. */
 const ITEMS = [
   'Python',
@@ -22,11 +24,33 @@ const ITEMS = [
   'GitHub Actions (CI)',
 ] as const
 
+/** Skill → symbol in public/logos.svg. Skills without a usable logo (concepts, models, SQL, Java, MySQL) stay text-only. */
+const LOGO: Partial<Record<string, string>> = {
+  Python: 'python',
+  'C++': 'cplusplus',
+  PyTorch: 'pytorch',
+  TensorFlow: 'tensorflow',
+  OpenCV: 'opencv',
+  FastAPI: 'fastapi',
+  Django: 'django',
+  React: 'react',
+  TypeScript: 'typescript',
+  MongoDB: 'mongodb',
+  Docker: 'docker',
+  'GitHub Actions (CI)': 'githubactions',
+}
+const SPRITE = asset('logos.svg')
+
 function Group({ hidden }: { hidden?: boolean }) {
   return (
     <ul className="marquee-group" aria-hidden={hidden || undefined}>
       {ITEMS.map((item) => (
-        <li key={item} className="mono whitespace-nowrap text-fg-3">
+        <li key={item} className="mono flex items-center whitespace-nowrap text-fg-3">
+          {LOGO[item] && (
+            <svg className="mr-2 h-4 w-4" aria-hidden="true">
+              <use href={`${SPRITE}#${LOGO[item]}`} />
+            </svg>
+          )}
           {item}
           <span className="ml-10 text-tie" aria-hidden="true">
             ·
