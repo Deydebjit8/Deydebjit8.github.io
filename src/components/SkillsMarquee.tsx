@@ -24,9 +24,10 @@ const ITEMS = [
   'GitHub Actions (CI)',
 ] as const
 
-/** Skill → symbol in public/logos.svg. Skills without a usable logo (concepts, models, SQL, Java, MySQL) stay text-only. */
+/** Skill → symbol in public/logos.svg. Skills without a brand logo (concepts, models, SQL) stay text-only. */
 const LOGO: Partial<Record<string, string>> = {
   Python: 'python',
+  Java: 'java',
   'C++': 'cplusplus',
   PyTorch: 'pytorch',
   TensorFlow: 'tensorflow',
@@ -35,6 +36,7 @@ const LOGO: Partial<Record<string, string>> = {
   Django: 'django',
   React: 'react',
   TypeScript: 'typescript',
+  MySQL: 'mysql',
   MongoDB: 'mongodb',
   Docker: 'docker',
   'GitHub Actions (CI)': 'githubactions',
