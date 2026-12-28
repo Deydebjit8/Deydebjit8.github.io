@@ -4,6 +4,7 @@ import { skillGroups, skillUsage, type UsageId } from '../data/resume'
 import { EASE, cx } from '../lib/utils'
 import { Reveal } from './ui/Reveal'
 import { Section } from './ui/Section'
+import { SkillLogo } from './ui/SkillLogo'
 
 export function Skills() {
   const [mode, setMode] = useState<UsageId | null>(null)
@@ -81,12 +82,19 @@ export function Skills() {
                     <li
                       key={item}
                       className={cx(
-                        'transition-colors duration-300',
+                        'flex items-center transition-colors duration-300',
                         !used && 'text-fg',
                         used && on && 'text-fg underline decoration-tie decoration-[1.5px] underline-offset-[0.3em]',
                         used && !on && 'text-fg-3',
                       )}
                     >
+                      <SkillLogo
+                        name={item}
+                        className={cx(
+                          'mr-2 h-[1.05em] w-[1.05em] transition-opacity duration-300',
+                          used && !on && 'opacity-40',
+                        )}
+                      />
                       {item}
                     </li>
                   )
@@ -94,7 +102,14 @@ export function Skills() {
               </ul>
               {g.conceptual ? (
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-fg-3">
-                  <span className="text-fg-2">Conceptual knowledge:</span> {g.conceptual.join(', ')}
+                  <span className="text-fg-2">Conceptual knowledge:</span>{' '}
+                  {g.conceptual.map((c, i) => (
+                    <span key={c}>
+                      {i > 0 && ', '}
+                      <SkillLogo name={c} className="mr-1.5 inline h-[1.05em] w-[1.05em] align-[-0.15em]" />
+                      {c}
+                    </span>
+                  ))}
                 </p>
               ) : null}
             </div>
