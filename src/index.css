@@ -553,7 +553,7 @@
   animation: marquee 55s linear infinite;
 }
 /* The logo colours are picked for the dark theme; deepen them a little on the pale light theme. */
-:root[data-theme="light"] .logo {
+:root[data-theme="light"] svg.logo {
   filter: brightness(0.8);
 }
 @media (hover: hover) {
