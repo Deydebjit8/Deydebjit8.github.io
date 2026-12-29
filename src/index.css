@@ -573,6 +573,7 @@
   }
   .marquee-group {
     animation: none;
+    flex-shrink: 1;
     flex-wrap: wrap;
     row-gap: 0.5rem;
   }

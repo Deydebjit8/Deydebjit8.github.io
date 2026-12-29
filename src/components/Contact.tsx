@@ -1,10 +1,11 @@
 import { useState, type ReactNode } from 'react'
 import { profile, targetRoles } from '../data/resume'
 import { RESUME_FILENAME, RESUME_URL, cx } from '../lib/utils'
-import { IconArrowRight, IconCheck, IconCopy, IconDownload, IconExternal, IconMail } from './ui/Icons'
+import { IconArrowRight, IconCheck, IconCopy, IconDownload, IconExternal, IconGithub, IconLinkedin, IconMail, IconPhone, IconPin } from './ui/Icons'
 import { MessageForm } from './MessageForm'
 import { Magnetic } from './ui/Magnetic'
 import { Reveal } from './ui/Reveal'
+import { SkillLogo } from './ui/SkillLogo'
 
 interface Row {
   id: string
@@ -24,6 +25,15 @@ const ROWS: readonly Row[] = [
   { id: 'location', label: 'Location', value: profile.location },
   { id: 'resume', label: 'Resume (PDF)', value: RESUME_FILENAME, href: RESUME_URL, download: true },
 ]
+
+const ROW_ICON: Partial<Record<string, typeof IconMail>> = {
+  email: IconMail,
+  linkedin: IconLinkedin,
+  github: IconGithub,
+  phone: IconPhone,
+  location: IconPin,
+  resume: IconDownload,
+}
 
 /** Async clipboard first; older browsers and non-secure pages fall back to selecting a hidden field. */
 async function copyText(text: string): Promise<boolean> {
@@ -72,9 +82,13 @@ function CopyEmail() {
 function ContactRow({ row }: { row: Row }) {
   const valueClass =
     'min-w-0 flex-1 font-display text-[clamp(1.3rem,2.6vw,1.9rem)] leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]'
+  const Icon = ROW_ICON[row.id]
   return (
     <li className={cx('row relative flex flex-wrap items-center gap-x-6 gap-y-1 py-5 sm:flex-nowrap', row.href && 'row-link')}>
-      <span className="w-full text-[0.92rem] text-fg-3 sm:w-36 sm:shrink-0">{row.label}</span>
+      <span className="flex w-full items-center gap-2.5 text-[0.92rem] text-fg-3 sm:w-36 sm:shrink-0">
+        {Icon ? <Icon className="h-4 w-4 shrink-0" /> : null}
+        {row.label}
+      </span>
       {row.href ? (
         <a
           href={row.href}
@@ -134,7 +148,7 @@ export function Contact() {
                   rel="noopener noreferrer"
                   className="ext relative"
                 >
-                  <IconExternal className="h-4 w-4" />
+                  <SkillLogo name="Gmail" className="h-4 w-4" />
                   Open in Gmail
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
@@ -144,7 +158,7 @@ export function Contact() {
                   rel="noopener noreferrer"
                   className="ext relative"
                 >
-                  <IconArrowRight className="h-4 w-4" />
+                  <SkillLogo name="WhatsApp" className="h-4 w-4" />
                   WhatsApp
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>

@@ -3,6 +3,7 @@ import { certifications } from '../data/resume'
 import { EASE } from '../lib/utils'
 import { IconExternal } from './ui/Icons'
 import { Section } from './ui/Section'
+import { SkillLogo } from './ui/SkillLogo'
 
 export function Certifications() {
   return (
@@ -19,7 +20,10 @@ export function Certifications() {
           >
             <p className="mono text-fg-3">{c.year}</p>
             <div className="min-w-0">
-              <h3 className="font-display text-[clamp(1.35rem,2.2vw,1.65rem)] leading-tight tracking-[-0.01em]">{c.title}</h3>
+              <h3 className="font-display text-[clamp(1.35rem,2.2vw,1.65rem)] leading-tight tracking-[-0.01em]">
+                {c.logo ? <SkillLogo name={c.logo} className="mr-2.5 inline h-[0.85em] w-[0.85em] align-[-0.04em]" /> : null}
+                {c.title}
+              </h3>
               {c.detail ? <p className="mt-1 text-fg-2">{c.detail}</p> : null}
             </div>
             <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-0 sm:justify-end">

@@ -3,6 +3,7 @@ import { projects, type Project } from '../data/resume'
 import { cx } from '../lib/utils'
 import { FlowDiagram } from './diagrams/FlowDiagram'
 import { LayerDiagram } from './diagrams/LayerDiagram'
+import { Badges } from './ui/Badges'
 import { IconExternal, IconPlus } from './ui/Icons'
 import { Reveal } from './ui/Reveal'
 import { Section } from './ui/Section'
@@ -27,12 +28,7 @@ function Links({ project }: { project: Project }) {
 }
 
 function Tech({ tech }: { tech: readonly string[] }) {
-  return (
-    <p className="text-[0.95rem] leading-relaxed text-fg-3">
-      <span className="sr-only">Technologies: </span>
-      {tech.join(' · ')}
-    </p>
-  )
+  return <Badges items={tech} label="Technologies" />
 }
 
 /** The resume's bullets for the project, folded away until asked for. */

@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { m, useInView, useScroll, useSpring } from 'framer-motion'
-import { experience, type Internship } from '../data/resume'
+import { experience, skillUsage, type Internship } from '../data/resume'
 import { cx } from '../lib/utils'
+import { Badges } from './ui/Badges'
 import { IconExternal } from './ui/Icons'
 import { Reveal } from './ui/Reveal'
 import { Section } from './ui/Section'
@@ -12,6 +13,7 @@ const LINE_X = 'sm:left-[calc(9.5rem+1.75rem)]'
 function Entry({ item }: { item: Internship }) {
   const ref = useRef<HTMLLIElement>(null)
   const current = useInView(ref, { margin: '-35% 0px -45% 0px' })
+  const tools = skillUsage.find((u) => u.id === item.id)?.skills
 
   return (
     <li ref={ref} className="relative pb-16 pl-9 last:pb-0 sm:grid sm:grid-cols-[9.5rem_1fr] sm:gap-x-14 sm:pl-0">
@@ -41,6 +43,11 @@ function Entry({ item }: { item: Internship }) {
             </li>
           ))}
         </ul>
+        {tools ? (
+          <div className="mt-6">
+            <Badges items={tools} label="Technologies" />
+          </div>
+        ) : null}
         <div className="mt-7 flex flex-wrap gap-x-6 gap-y-5">
           <a href={item.doc.href} target="_blank" rel="noopener noreferrer" className="ext">
             {item.doc.label}

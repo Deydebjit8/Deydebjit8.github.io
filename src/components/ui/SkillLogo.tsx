@@ -36,7 +36,16 @@ const LOGO: Partial<Record<string, string>> = {
   Ubuntu: 'ubuntu',
   Fedora: 'fedora',
   'Kali Linux': 'kalilinux',
+  // Named outside the Skills list: project tags, certificates and contact links.
+  Azure: 'azure',
+  pytest: 'pytest',
+  IBM: 'ibm',
+  'Red Hat': 'redhat',
+  Gmail: 'gmail',
+  WhatsApp: 'whatsapp',
 }
+/** Wordmarks much wider than tall: in a square box they would be too small to read. */
+const WIDE: Partial<Record<string, string>> = { aws: '1.75em', ibm: '2.4em' }
 const SPRITE = asset('logos.svg')
 /** scispaCy's logo exists only as a picture, so it is its own small file rather than a sprite symbol. */
 const SCISPACY = asset('scispacy.png')
@@ -49,8 +58,7 @@ export function SkillLogo({ name, className }: { name: string; className?: strin
   const id = LOGO[name]
   if (!id) return null
   return (
-    // The AWS mark is much wider than tall: in a square box it would be too small to read.
-    <svg className={cx('logo shrink-0', className)} style={id === 'aws' ? { width: '1.75em' } : undefined} aria-hidden="true">
+    <svg className={cx('logo shrink-0', className)} style={WIDE[id] ? { width: WIDE[id] } : undefined} aria-hidden="true">
       <use href={`${SPRITE}#${id}`} />
     </svg>
   )

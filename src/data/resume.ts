@@ -360,6 +360,8 @@ export interface Certification {
   result?: string
   year: string
   doc: ExternalLink
+  /** Name of a logo in components/ui/SkillLogo.tsx, when the certificate is about one. */
+  logo?: string
 }
 
 const doc = (id: string): ExternalLink => ({
@@ -377,6 +379,7 @@ export const certifications: readonly Certification[] = [
   },
   {
     title: 'IBM SkillsBuild',
+    logo: 'IBM',
     detail: 'From Learner to Builder: Become an AI Agent Architect',
     year: '2025',
     doc: doc('1WGp-_l2PKZfyyXIJweVLcWKoyun-iBMu'),
@@ -390,6 +393,7 @@ export const certifications: readonly Certification[] = [
   },
   {
     title: 'Python 3.4.3',
+    logo: 'Python',
     detail: 'Spoken Tutorial Project, IIT Bombay',
     result: 'Score: 80%',
     year: '2023',
@@ -397,6 +401,7 @@ export const certifications: readonly Certification[] = [
   },
   {
     title: 'Red Hat Global Tech Summit',
+    logo: 'Red Hat',
     detail: 'Career Advancement through Red Hat Technologies and DevOps',
     result: 'Participation',
     year: '2022',

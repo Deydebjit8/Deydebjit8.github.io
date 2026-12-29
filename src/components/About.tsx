@@ -13,6 +13,7 @@ import {
   workingKnowledge,
 } from '../data/resume'
 import { EASE } from '../lib/utils'
+import { Badges } from './ui/Badges'
 import { Reveal } from './ui/Reveal'
 import { Section } from './ui/Section'
 
@@ -20,11 +21,11 @@ const list = (items: readonly string[]) => items.join(', ')
 
 const roles = `Entry-level ${targetRoles.slice(0, -1).join(', ')} or ${targetRoles[targetRoles.length - 1]} roles`
 
-const rows: ReadonlyArray<{ term: string; lines: readonly string[] }> = [
+const rows: ReadonlyArray<{ term: string; lines?: readonly string[]; badges?: readonly string[] }> = [
   { term: 'Studied', lines: education.slice(0, 2).map((e) => `${e.degree}, ${e.institution} (${e.period})`) },
   { term: 'Experience in', lines: [list(focusAreas)] },
-  { term: 'Working knowledge', lines: [list(workingKnowledge)] },
-  { term: 'Conceptual knowledge', lines: [list(conceptualKnowledge)] },
+  { term: 'Working knowledge', badges: workingKnowledge },
+  { term: 'Conceptual knowledge', badges: conceptualKnowledge },
   { term: 'Builds', lines: [builds] },
   { term: 'Looking for', lines: [roles] },
   { term: 'Languages', lines: [spokenLanguages.map((l) => ('level' in l ? `${l.name} (${l.level.toLowerCase()})` : l.name)).join(', ')] },
@@ -72,7 +73,8 @@ export function About() {
           >
             <dt className="text-[0.95rem] text-fg-3 sm:pt-[0.15rem]">{r.term}</dt>
             <dd className="max-w-[62ch] text-fg">
-              {r.lines.map((line) => (
+              {r.badges ? <Badges items={r.badges} label={r.term} /> : null}
+              {r.lines?.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
